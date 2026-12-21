@@ -20,7 +20,7 @@ PLATES = {
            'neighbors': ['GTM', 'SLV', 'NIC', 'BLZ', 'MEX']},
 }
 STOPS = {  # name: (lat, lon, plate)
-    'choluteca': (13.30, -87.19, 'hn'), 'sps': (15.50, -88.03, 'hn'),
+    'sps': (15.50, -88.03, 'hn'),
     'hsinchu': (24.80, 120.97, 'tw'), 'taipei': (25.03, 121.56, 'tw'),
 }
 SPOTS = {  # photo places on the Taiwan plate

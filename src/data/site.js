@@ -43,7 +43,7 @@ export const hero = {
 // stop ids match src/map/geo.js stops; place drives the accent colour
 export const chapters = [
   {
-    id: 'honduras', stop: 'choluteca', place: 'hn', where: 'Choluteca, Honduras', when: '2018–2021',
+    id: 'honduras', stop: 'sps', place: 'hn', where: 'Honduras', when: '2018–2021',
     title: 'Learning how real systems behave',
     body: 'After studying mechatronics at UNITEC, I worked as a project engineer at Ingea, an industrial automation company. I migrated PLC controls for production lines and deployed Schneider power metering: meters feeding a SQL database, with dashboards and billing reports on top.',
     took: 'Data started for me with energy meters. A report is only useful if people trust where its numbers come from.',

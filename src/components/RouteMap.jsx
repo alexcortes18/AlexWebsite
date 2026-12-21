@@ -8,23 +8,22 @@ import { useMedia } from './ui.jsx'
 const S = geo.stops
 const at = k => S[k].join(' ')
 const LEGS = [
-  { air: true, d: `M${at('choluteca')}C566 530 452 528 404 444S318 226 ${at('hsinchu')}` },
+  { air: true, d: `M${at('sps')}C520 410 446 500 404 444S318 226 ${at('hsinchu')}` },
   { air: false, d: `M${at('hsinchu')}Q205 160 ${at('taipei')}` },
   { air: false, d: `M${at('taipei')}Q213 177 ${at('hsinchu')}` },
   { air: true, d: `M${at('hsinchu')}C250 104 352 108 400 214S476 300 ${at('sps')}` },
 ]
 const STOPS = {
-  choluteca: { name: 'Choluteca', cn: '', nums: '01', href: '#honduras', place: 'hn', plate: 'hn', lx: 0, ly: 22, anchor: 'middle' },
-  sps: { name: 'San Pedro Sula', cn: '', nums: '05', href: '#healthcare', place: 'hn', plate: 'hn', lx: 0, ly: 22, anchor: 'middle' },
+  sps: { name: 'San Pedro Sula', cn: '', nums: '01 · 05', href: '#honduras', place: 'hn', plate: 'hn', lx: 0, ly: 22, anchor: 'middle' },
   hsinchu: { name: 'Hsinchu', cn: '新竹', nums: '02 · 04', href: '#hsinchu', place: 'hsc', plate: 'tw', lx: -10, ly: 22, anchor: 'middle' },
   taipei: { name: 'Taipei', cn: '臺北', nums: '03', href: '#taipei', place: 'tpe', plate: 'tw', lx: 8, ly: 21, anchor: 'start' },
 }
 const COORDS = {
-  choluteca: '13.30° N · 87.19° W', sps: '15.50° N · 88.03° W',
+  sps: '15.50° N · 88.03° W',
   hsinchu: '24.80° N · 120.97° E', taipei: '25.03° N · 121.56° E',
 }
 const SPOT_SIDE = { Jiufen: 1, Taroko: 1, Taichung: -1, Alishan: 1, Tainan: -1, Xiaoliuqiu: -1, Kenting: 1 }
-const RAIL = ['Choluteca', 'Hsinchu', 'Taipei', 'Hsinchu', 'San Pedro Sula']
+const RAIL = ['Honduras', 'Hsinchu', 'Taipei', 'Hsinchu', 'San Pedro Sula']
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
 
 function Plate({ id, data, dim, compact }) {
@@ -150,7 +149,7 @@ export default function RouteMap({ chaptersRef }) {
       <div className="map-frame">
         <svg viewBox={compact ? '0 92 1000 548' : '0 0 1000 720'} role="img" aria-labelledby="map-title map-desc">
           <title id="map-title">Route map: Honduras to Taiwan and back</title>
-          <desc id="map-desc">Choluteca, Honduras, 2018 to 2021. Hsinchu, Taiwan, 2021. Taipei, summer 2022. Hsinchu, 2022 to 2023. San Pedro Sula, Honduras, since 2025.</desc>
+          <desc id="map-desc">Honduras, 2018 to 2021. Hsinchu, Taiwan, 2021. Taipei, summer 2022. Hsinchu, 2022 to 2023. San Pedro Sula, Honduras, since 2025.</desc>
           <defs>
             {Object.entries(geo.plates).map(([id, p]) => (
               <clipPath id={`clip-${id}`} key={id}><rect x={p.rect[0]} y={p.rect[1]} width={p.rect[2]} height={p.rect[3]} /></clipPath>
@@ -228,7 +227,7 @@ export default function RouteMap({ chaptersRef }) {
             <div className="map-legend" aria-live="polite">
               <p className="legend-num"><span>{num}</span> / 05</p>
               <p className="legend-place" key={active}>{ch.where}</p>
-              <p className="legend-meta">{COORDS[ch.stop]} · {ch.when}</p>
+              <p className="legend-meta">{ch.where.includes(',') ? `${COORDS[ch.stop]} · ` : ''}{ch.when}</p>
             </div>
             <div className="map-rail">
               <ol>

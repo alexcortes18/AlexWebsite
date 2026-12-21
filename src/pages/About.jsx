@@ -5,7 +5,7 @@ import { useLightbox } from '../components/Lightbox.jsx'
 
 const honduras = [
   { src: '/about/alexhigh.webp', title: 'On a production floor', caption: 'Honduras', cls: 'tall' },
-  { src: '/about/choluteca_panel.webp', title: 'A control panel', caption: 'Choluteca project' },
+  { src: '/about/choluteca_panel.webp', title: 'A control panel', caption: 'Industrial automation' },
   { src: '/about/green_meters.webp', title: 'Power meters', caption: 'The data behind the billing reports' },
   { src: '/about/speedvariators.webp', title: 'Speed variators', caption: 'Motor control on a production line', cls: 'wide' },
 ]
