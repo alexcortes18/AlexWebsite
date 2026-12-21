@@ -2,6 +2,7 @@
 
 Usage:  python3 scripts/build-assets.py            (everything)
         python3 scripts/build-assets.py wallpapers (only the favourite photographs)
+        python3 scripts/build-assets.py picks      (only the voted new photographs)
 Needs:  pip install pillow
 
 Work screenshots come from the portfolio's reviewed, de-identified set (elora logo already removed by
@@ -17,7 +18,8 @@ CLEAN = PORT / 'Build/v2/clean'
 VOICE = PORT / 'Deidentified Data/Voice Agent'
 ASSETS = REPO / 'src/assets'
 PORTRAIT = Path.home() / 'Documents/Alex Documentos/Identity Documents/Alex Portraits/alex.jpeg'
-WALL = Path.home() / 'Documents/Personal/Photos/Pictures Alex/Wallpapers'  # Alex's favourite photographs
+PICS = Path.home() / 'Documents/Personal/Photos/Pictures Alex'
+WALL = PICS / 'Wallpapers'  # Alex's favourite photographs
 PUB = REPO / 'public'
 RED = (209, 59, 47)
 
@@ -104,6 +106,44 @@ def build_wallpapers():
         key = f'frames/fav/{slug}.webp'
         rec(key, save(open_any(WALL / src), PUB / key, 2000, 80))
 
+# ---- New picks voted by ten review agents from the Pictures Alex folders (2026-12-20) ----
+PICKS = {
+    'rainbow-in-the-falls': '700D EOS/Pulhapanzak 2026/IMG_5286.JPG',
+    'arcade-light-and-shadow': 'Kodak PixPro FZ55/26_10 Spain/100_6685.JPG',
+    'sagrada-familia-through-the-trees': 'Kodak PixPro FZ55/26_10 Spain/100_6769.JPG',
+    'liberty-under-clouds': '700D EOS/NY 2026/IMG_5633.JPG',
+    'hieroglyphic-stairway-in-gold': '700D EOS/Rica and Copan/IMG_5112.JPG',
+    'metropolis-on-gran-via': 'Kodak PixPro FZ55/26_10 Spain/100_6542.JPG',
+    'stilt-elephants-at-sea': "Olympus Camera/Rica's Dad Vietnam Trip/P9133290.JPG",
+    'osaka-castle-in-autumn': 'Film Pics/Film Pics Japan/000019400024.jpg',
+    'golden-hour-over-jakarta': '700D EOS/Indonesia Trip/IMG_3633.JPG',
+    'inside-the-oculus': '700D EOS/NY 2026/IMG_5874.JPG',
+    'forest-railway-in-mist': 'Olympus Camera/Alishan/P7262965.JPG',
+    'sun-sinking-into-the-strait': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08500.jpg',
+    'a-tanker-in-the-miraflores-locks': '700D EOS/Panama 2026/IMG_4206.JPG',
+    'red-cube-downtown': '700D EOS/NY 2026/IMG_5857.JPG',
+    'panama-city-towers': '700D EOS/Panama 2026/IMG_4142.JPG',
+    'chandelier-in-a-jewelled-dome': 'Kodak PixPro FZ55/26_10 Spain/100_6669.JPG',
+    'red-flag-on-the-beach': 'Olympus Camera/Yilan/PA103367.JPG',
+    'cliffs-and-breaking-surf': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08156.jpg',
+    'deer-in-nara-park': 'Film Pics/Film Pics Japan/000019400031.jpg',
+    'tunnel-of-stars': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08136.jpg',
+    'kaohsiung-through-the-arch': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08077.jpg',
+    'corridor-of-red-lanterns': 'Kodak PixPro FZ55/24_11_23 Fengyuan/100_0241.JPG',
+    'arches-facing-the-sea': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08300.jpg',
+    'taipei-101-in-the-clouds': '700D EOS/象山 2026/IMG_6508.JPG',
+    'the-great-tree-of-copan': '700D EOS/Rica and Copan/IMG_5149.JPG',
+    'dragon-lantern-at-night': 'Kodak PixPro FZ55/24_11_23 Fengyuan/100_0249.JPG',
+    'pink-bikes-of-kota-tua': '700D EOS/Indonesia Trip/IMG_3762.JPG',
+    'light-rays-over-nanliao': '700D EOS/Nanliao/IMG_2872.JPG',
+    'hammocks-under-the-palms': '700D EOS/Playa Hn 2026/IMG_6530.JPG',
+    'manhattan-bridge-from-below': '700D EOS/NY 2026/IMG_6108.JPG',
+}
+def build_picks():
+    for slug, rel in PICKS.items():
+        key = f'frames/picks/{slug}.webp'
+        rec(key, save(open_any(PICS / rel), PUB / key, 2000, 80))
+
 # sizes for layout (width/height) so images reserve space before loading: every web image under public/
 def write_sizes():
     found = {}
@@ -116,7 +156,11 @@ def write_sizes():
     return len(found)
 
 if __name__ == '__main__':
-    if sys.argv[1:] != ['wallpapers']:  # `wallpapers` rebuilds only the favourites
+    only = sys.argv[1:]  # `wallpapers` or `picks` rebuilds just that set
+    if not only:
         build_portfolio()
-    build_wallpapers()
+    if not only or 'wallpapers' in only:
+        build_wallpapers()
+    if not only or 'picks' in only:
+        build_picks()
     print(write_sizes(), 'image sizes; built', len(sizes), 'images ->', PUB)

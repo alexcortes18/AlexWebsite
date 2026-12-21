@@ -4,8 +4,10 @@ import { Img, useMedia } from '../components/ui.jsx'
 import sizes from '../data/imageSizes.js'
 import { useLightbox } from '../components/Lightbox.jsx'
 
-const PLACES = ['All', 'Taiwan', 'New York', 'Honduras', 'Spain']
-const asItems = list => list.map(p => ({ src: p.src, title: p.title, caption: p.place || '' }))
+// Filter chips: every place with photos, most photographed first
+const counts = photos.reduce((m, p) => (p.place ? { ...m, [p.place]: (m[p.place] || 0) + 1 } : m), {})
+const PLACES = ['All', ...Object.keys(counts).sort((a, b) => counts[b] - counts[a])]
+const asItems = list => list.map(p => ({ src: p.src, title: p.title, caption: p.where || p.place || '' }))
 
 export default function Photography() {
   const [params, setParams] = useSearchParams()
@@ -29,8 +31,8 @@ export default function Photography() {
     <>
       <section className="container page-head" aria-labelledby="photo-title">
         <p className="kicker">Photography</p>
-        <h1 id="photo-title">Photographs from Taiwan, New York and home</h1>
-        <p className="lede">Night markets, mountain railways and a lot of coastline in Taiwan, mostly reached by scooter. A spring visit to New York, and a few frames from Honduras and Spain. My favorites come first.</p>
+        <h1 id="photo-title">Photographs from Taiwan and further afield</h1>
+        <p className="lede">Night markets, mountain railways and a lot of coastline in Taiwan, mostly reached by scooter. New York in spring, trips to Spain, Japan, Vietnam, Indonesia and Panama, and home in Honduras. My favorites come first.</p>
       </section>
 
       {series.map(s => {
@@ -60,7 +62,7 @@ export default function Photography() {
         <div className="filters" role="group" aria-label="Filter by place">
           {PLACES.map(p => (
             <button key={p} type="button" aria-pressed={place === p} onClick={() => setParams(p === 'All' ? {} : { place: p }, { replace: true, preventScrollReset: true })}>
-              {p}<span className="filter-count">{p === 'All' ? photos.length : photos.filter(x => x.place === p).length}</span>
+              {p}<span className="filter-count">{p === 'All' ? photos.length : counts[p]}</span>
             </button>
           ))}
         </div>
@@ -72,7 +74,7 @@ export default function Photography() {
                   <button type="button" onClick={() => open(items, i)} aria-label={`Enlarge: ${p.title}`}>
                     <Img src={p.src} alt={p.title} />
                   </button>
-                  <p className="photo-cap">{p.title}{p.place && <span>{p.place}</span>}</p>
+                  <p className="photo-cap">{p.title}{(p.where || p.place) && <span>{p.where || p.place}</span>}</p>
                 </li>
               ))}
             </ul>

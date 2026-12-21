@@ -164,6 +164,40 @@ export const favorites = [
   ['ny-plane', 'A plane at dusk', 'New York'],
 ].map(([name, title, place]) => ({ src: `/frames/fav/${name}.webp`, title, place, fav: true }))
 
+// Thirty more, voted on by ten review agents across Alex's camera folders (Dec 2026).
+export const picks = [
+  ['rainbow-in-the-falls', 'Rainbow in the falls', 'Pulhapanzak, Honduras', 'Honduras'],
+  ['arcade-light-and-shadow', 'Arcade light and shadow', 'Aranjuez, Spain', 'Spain'],
+  ['sagrada-familia-through-the-trees', 'Sagrada Família through the trees', 'Barcelona, Spain', 'Spain'],
+  ['liberty-under-clouds', 'Liberty under clouds', 'New York Harbor', 'New York'],
+  ['hieroglyphic-stairway-in-gold', 'Hieroglyphic Stairway in gold', 'Copán Ruinas, Honduras', 'Honduras'],
+  ['metropolis-on-gran-via', 'Metropolis on Gran Vía', 'Madrid, Spain', 'Spain'],
+  ['stilt-elephants-at-sea', 'Stilt elephants at sea', 'Phu Quoc, Vietnam', 'Vietnam'],
+  ['osaka-castle-in-autumn', 'Osaka Castle in autumn', 'Osaka, Japan', 'Japan'],
+  ['golden-hour-over-jakarta', 'Golden hour over Jakarta', 'Jakarta, Indonesia', 'Indonesia'],
+  ['inside-the-oculus', 'Inside the Oculus', 'Lower Manhattan', 'New York'],
+  ['forest-railway-in-mist', 'Forest railway in mist', 'Alishan, Taiwan', 'Taiwan'],
+  ['sun-sinking-into-the-strait', 'Sun sinking into the strait', 'Kaohsiung, Taiwan', 'Taiwan'],
+  ['a-tanker-in-the-miraflores-locks', 'A tanker in the Miraflores Locks', 'Panama Canal, Panama', 'Panama'],
+  ['red-cube-downtown', 'Red cube downtown', 'Financial District', 'New York'],
+  ['panama-city-towers', 'Panama City towers', 'Panama City, Panama', 'Panama'],
+  ['chandelier-in-a-jewelled-dome', 'Chandelier in a jewelled dome', 'Aranjuez, Spain', 'Spain'],
+  ['red-flag-on-the-beach', 'Red flag on the beach', 'Yilan, Taiwan', 'Taiwan'],
+  ['cliffs-and-breaking-surf', 'Cliffs and breaking surf', 'Kaohsiung, Taiwan', 'Taiwan'],
+  ['deer-in-nara-park', 'Deer in Nara Park', 'Nara, Japan', 'Japan'],
+  ['tunnel-of-stars', 'Tunnel of stars', 'Cijin, Kaohsiung, Taiwan', 'Taiwan'],
+  ['kaohsiung-through-the-arch', 'Kaohsiung through the arch', 'Kaohsiung, Taiwan', 'Taiwan'],
+  ['corridor-of-red-lanterns', 'Corridor of red lanterns', 'Fengyuan, Taichung, Taiwan', 'Taiwan'],
+  ['arches-facing-the-sea', 'Arches facing the sea', 'Kaohsiung, Taiwan', 'Taiwan'],
+  ['taipei-101-in-the-clouds', 'Taipei 101 in the clouds', 'Elephant Mountain, Taipei', 'Taiwan'],
+  ['the-great-tree-of-copan', 'The great tree of Copán', 'Copán Ruinas, Honduras', 'Honduras'],
+  ['dragon-lantern-at-night', 'Dragon lantern at night', 'Fengyuan, Taichung, Taiwan', 'Taiwan'],
+  ['pink-bikes-of-kota-tua', 'Pink bikes of Kota Tua', 'Kota Tua, Jakarta, Indonesia', 'Indonesia'],
+  ['light-rays-over-nanliao', 'Light rays over Nanliao', 'Nanliao, Hsinchu, Taiwan', 'Taiwan'],
+  ['hammocks-under-the-palms', 'Hammocks under the palms', 'Caribbean coast, Honduras', 'Honduras'],
+  ['manhattan-bridge-from-below', 'Manhattan Bridge from below', 'Brooklyn', 'New York'],
+].map(([name, title, where, place]) => ({ src: `/frames/picks/${name}.webp`, title, where, place }))
+
 const archive = [
   ['dongmen', 'Dongmen Market', 'Taiwan'], ['rail', 'This is Taiwan', 'Taiwan'], ['archive-22', 'The Alishan railway', 'Taiwan'],
   ['umbrellas', 'Taichung umbrellas', 'Taiwan'], ['jiufen', 'Jiufen', 'Taiwan'], ['taroko', 'Taroko', 'Taiwan'],
@@ -181,10 +215,11 @@ const archive = [
   ['archive-39', 'Afternoon sun', 'Spain'], ['archive-40', 'A quiet square', 'Spain'], ['archive-43', 'Look up', 'Spain'],
 ].map(([name, title, place]) => ({ src: `/frames/${name}.webp`, title, place }))
 
-export const photos = [...favorites, ...archive]
+export const photos = [...favorites, ...picks, ...archive]
 
 const pick = (list, names) => names.map(n => list.find(p => p.src.includes(`/${n}.webp`)))
 export const series = [
   { id: 'new-york', title: 'New York', note: 'Three days in May 2026, with a Canon EOS 700D.', items: pick(favorites, ['ny-manhattan-bridge', 'ny-brooklyn-bridge', 'ny-skyline', 'ny-chinatown', 'ny-reservoir', 'ny-subway', 'ny-elevated', 'ny-looking-up', 'ny-dusk-street', 'ny-lanterns']) },
+  { id: 'afield', title: 'Further afield', note: 'Spain, Japan, Vietnam, Indonesia, Panama and home.', items: pick(picks, ['arcade-light-and-shadow', 'osaka-castle-in-autumn', 'stilt-elephants-at-sea', 'golden-hour-over-jakarta', 'a-tanker-in-the-miraflores-locks', 'rainbow-in-the-falls', 'sagrada-familia-through-the-trees', 'deer-in-nara-park', 'hieroglyphic-stairway-in-gold', 'metropolis-on-gran-via']) },
   { id: 'coast', title: 'Coastlines', note: 'Taiwan, from the north coast to Xiaoliuqiu.', items: pick(archive, ['yehliu', 'heping', 'archive-08', 'archive-09', 'kenting', 'xiaoliuqiu']) },
 ]
