@@ -691,10 +691,10 @@ a.link-arrow[href^="#"]:hover span { transform: translate(0, 3px); }
 
 /* /admin (hidden photo review) */
 .admin-gate { max-width: 420px; padding-block: calc(var(--header-h) + 4rem) 6rem; }
-.admin-gate form { display: grid; gap: 12px; margin-top: var(--s5); }
-.admin-gate label { font-weight: 600; }
-.admin-gate input { min-height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r-tile); background: var(--paper); color: var(--ink); font: inherit; }
-.admin-gate input:focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
+.unlock-form { display: grid; gap: 12px; margin-top: var(--s5); }
+.unlock-form label { font-weight: 600; }
+.unlock-form input { min-height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r-tile); background: var(--paper); color: var(--ink); font: inherit; }
+.unlock-form input:focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
 .admin-error { color: #B3261E; font-weight: 600; }
 .admin { padding-block: calc(var(--header-h) + 2.5rem) 6rem; }
 .admin-help { max-width: 70ch; color: var(--ink-2); margin-top: var(--s3); }
@@ -718,3 +718,13 @@ a.link-arrow[href^="#"]:hover span { transform: translate(0, 3px); }
 .admin-btn.is-open, .menu-admin.is-open { color: var(--brown); opacity: 1; }
 .menu-admin { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-3); }
 @media (max-width: 699px) { .admin-btn { display: none; } }
+
+/* lock modal */
+.unlock-modal { width: min(380px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line); border-radius: var(--r-mat); background: var(--paper); color: var(--ink); box-shadow: 0 24px 60px rgb(0 0 0 / .3); }
+.unlock-modal::backdrop { background: rgb(15 14 12 / .55); backdrop-filter: blur(3px); }
+.unlock-modal[open] { animation: sheet var(--dur-2) var(--ease-out); }
+.unlock-box { padding: 22px 22px 24px; }
+.unlock-head { display: flex; align-items: center; justify-content: space-between; }
+.unlock-x { width: 36px; height: 36px; margin-right: -8px; border-radius: 50%; color: var(--ink-3); font-size: 1rem; }
+.unlock-x:hover { color: var(--ink); background: var(--line); }
+.unlock-modal .unlock-form { margin-top: var(--s4); }

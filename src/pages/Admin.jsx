@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { covers, photos, stack } from '../data/site.js'
 import { Img } from '../components/ui.jsx'
 import { useLightbox } from '../components/Lightbox.jsx'
-import { clearMarks, lock, toggleMark, unlock, useAdmin } from '../components/admin.js'
+import { clearMarks, lock, toggleMark, useAdmin } from '../components/admin.js'
+import { UnlockForm } from '../components/AdminUnlock.jsx'
 
 // Hidden photo-review page (not linked anywhere). Numbers match the badges shown across the site in admin mode.
 const GROUPS = [
@@ -24,31 +26,17 @@ export default function Admin() {
 }
 
 function Gate() {
-  const [pw, setPw] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [bad, setBad] = useState(false)
-  const submit = async e => {
-    e.preventDefault()
-    setBusy(true); setBad(false)
-    const ok = await unlock(pw).catch(() => false)
-    setBusy(false)
-    if (!ok) { setBad(true); setPw('') }
-  }
   return (
     <section className="container admin-gate" aria-labelledby="admin-title">
       <h1 id="admin-title" className="h3">Admin</h1>
-      <form onSubmit={submit}>
-        <label htmlFor="admin-pw">Password</label>
-        <input id="admin-pw" type="password" autoComplete="current-password" value={pw} onChange={e => setPw(e.target.value)} />
-        <button type="submit" className="btn btn-primary" disabled={busy || !pw}>{busy ? 'Checking…' : 'Unlock'}</button>
-        {bad && <p role="alert" className="admin-error">Wrong password.</p>}
-      </form>
+      <UnlockForm />
     </section>
   )
 }
 
 function Panel({ marks }) {
   const open = useLightbox()
+  const navigate = useNavigate()
   const [copied, setCopied] = useState(false)
   const picked = ALL.filter(p => marks.includes(p.no))
   const text = picked.length ? 'Drop: ' + picked.map(p => `${p.no} (${p.title})`).join(', ') : ''
@@ -63,7 +51,7 @@ function Panel({ marks }) {
         <strong>{picked.length} marked</strong>
         <button type="button" className="btn btn-primary btn-sm" onClick={copy} disabled={!picked.length}>{copied ? 'Copied' : 'Copy list'}</button>
         <button type="button" className="btn btn-outline btn-sm" onClick={clearMarks} disabled={!picked.length}>Clear</button>
-        <button type="button" className="btn btn-outline btn-sm" onClick={lock}>Lock</button>
+        <button type="button" className="btn btn-outline btn-sm" onClick={() => { lock(); navigate('/') }}>Lock</button>
         {text && <p className="admin-list">{text}</p>}
       </div>
       {GROUPS.map(g => (
