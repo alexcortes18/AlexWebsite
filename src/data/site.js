@@ -21,6 +21,7 @@ export const titles = {
   '/': ['Alejandro Cortés · Data & AI engineer', 'From industrial automation in Honduras to a master’s in Taiwan, and now data and AI for healthcare.'],
   '/work': ['Work · Alejandro Cortés', 'Power BI reporting, report automation, a CPT code model in production, and AI assistant prototypes for clinical teams.'],
   '/about': ['About · Alejandro Cortés', 'Engineer from San Pedro Sula, Honduras. Four years in Taiwan, a camera and a 125 cc scooter.'],
+  '/admin': ['Admin · Alejandro Cortés', 'Photo review'],
   '/photography': ['Photography · Alejandro Cortés', 'Photographs from four years in Taiwan, and a few from Honduras and Spain.'],
 }
 
@@ -372,7 +373,16 @@ const archive = [
 export const photos = [...favorites, ...picks, ...archive]
 
 const pick = (list, names) => names.map(n => list.find(p => p.src.includes(`/${n}.webp`)))
-// Review numbers for ?numbers mode: gallery photos 1–200 in page order.
+// The home page photo stack (S1–S5 in admin mode).
+export const stack = [
+  { no: 'S1', src: '/frames/dongmen.webp', title: 'Taipei after dark', cls: 'print-main' },
+  { no: 'S2', src: '/frames/helmet-ride.webp', title: 'On two wheels', cls: 'print-scooter' },
+  { no: 'S3', src: '/frames/dorm_view.webp', title: 'Hsinchu', cls: 'print-campus' },
+  { no: 'S4', src: '/frames/ig-coast.webp', title: 'Taiwan’s coast', cls: 'print-coast' },
+  { no: 'S5', src: '/frames/falls.webp', title: 'Pulhapanzak, Honduras', cls: 'print-home' },
+]
+
+// Gallery numbers for admin mode: gallery photos 1–200 in page order.
 export const photoNo = new Map(photos.map((p, i) => [p.src, i + 1]))
 
 export const series = [

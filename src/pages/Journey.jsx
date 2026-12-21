@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { chapters, hero } from '../data/site.js'
+import { chapters, hero, stack } from '../data/site.js'
 import { Chip, Img, PicNo, useLang } from '../components/ui.jsx'
 import RouteMap from '../components/RouteMap.jsx'
 import Cover from '../components/Cover.jsx'
@@ -13,13 +13,6 @@ const NEXT = [
 ]
 
 // The photo stack from the first version of the site: hover one to lift it, click to enlarge.
-const STACK = [
-  { no: 'S1', src: '/frames/dongmen.webp', title: 'Taipei after dark', cls: 'print-main' },
-  { no: 'S2', src: '/frames/helmet-ride.webp', title: 'On two wheels', cls: 'print-scooter' },
-  { no: 'S3', src: '/frames/dorm_view.webp', title: 'Hsinchu', cls: 'print-campus' },
-  { no: 'S4', src: '/frames/ig-coast.webp', title: 'Taiwan’s coast', cls: 'print-coast' },
-  { no: 'S5', src: '/frames/falls.webp', title: 'Pulhapanzak, Honduras', cls: 'print-home' },
-]
 
 function PhotoStack() {
   const open = useLightbox()
@@ -27,9 +20,9 @@ function PhotoStack() {
   const [front, setFront] = useState(null)
   return (
     <div className="stack" role="group" aria-label={t("A few moments from Honduras and Taiwan")}>
-      {STACK.map((p, i) => (
+      {stack.map((p, i) => (
         <figure key={p.src} className={`print ${p.cls}${front === i ? ' is-front' : ''}`} style={{ '--i': i }} onMouseEnter={() => setFront(i)}>
-          <button type="button" onClick={() => open(STACK, i)} onFocus={() => setFront(i)} aria-label={`${t('Enlarge')}: ${t(p.title)}`}>
+          <button type="button" onClick={() => open(stack, i)} onFocus={() => setFront(i)} aria-label={`${t('Enlarge')}: ${t(p.title)}`}>
             <Img src={p.src} alt={t(p.title)} eager={i < 2} /><PicNo n={p.no} />
           </button>
           <figcaption>{t(p.title)}</figcaption>

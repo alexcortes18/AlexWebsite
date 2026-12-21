@@ -1,18 +1,16 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import sizes from '../data/imageSizes.js'
 import zh from '../data/zh.js'
+import { useAdmin } from './admin.js'
 
 // Image with its real width/height so the page never jumps while it loads.
-// Review mode: open any page with ?numbers to put a small number on every photo, so Alex can say
-// "drop 47". Saved in this browser only (?numbers=off hides them); visitors never see it.
-export const showNumbers = (() => {
-  try {
-    const q = new URLSearchParams(window.location.search).get('numbers')
-    if (q !== null) { if (q === 'off' || q === '0') localStorage.removeItem('numbers'); else localStorage.setItem('numbers', '1') }
-    return localStorage.getItem('numbers') === '1'
-  } catch { return false }
-})()
-export function PicNo({ n }) { return showNumbers && n ? <span className="pic-no">{n}</span> : null }
+// Photo numbers, shown only in admin mode (unlocked at /admin); marked photos turn red.
+export function PicNo({ n }) {
+  const { admin, marks } = useAdmin()
+  if (!admin || !n) return null
+  const on = marks.includes(String(n))
+  return <span className={`pic-no${on ? ' is-marked' : ''}`}>{on ? '✕ ' : ''}{n}</span>
+}
 
 export function Img({ src, alt = '', eager = false, ...rest }) {
   const [width, height] = sizes[src] || []

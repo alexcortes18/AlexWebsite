@@ -7,6 +7,7 @@ import Journey from './pages/Journey.jsx'
 import Work from './pages/Work.jsx'
 import About from './pages/About.jsx'
 import Photography from './pages/Photography.jsx'
+import Admin from './pages/Admin.jsx'
 import { titles } from './data/site.js'
 import { ThemeProvider, useLang } from './components/ui.jsx'
 
@@ -45,6 +46,7 @@ export default function App() {
           <Route path="work" element={<Work />} />
           <Route path="about" element={<About />} />
           <Route path="photography" element={<Photography />} />
+          <Route path="admin" element={<Admin />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
