@@ -6,7 +6,7 @@ const clock = (date, timeZone) => new Intl.DateTimeFormat('en-GB', { hour: '2-di
 
 export default function Footer() {
   const [now, setNow] = useState(() => new Date())
-  const { t } = useLang()
+  const { t, lang } = useLang()
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 20000)
     return () => clearInterval(t)
@@ -19,7 +19,7 @@ export default function Footer() {
           <div>
             <p className="kicker">{t("Contact")}</p>
             <h2 id="contact-title" className="h1">{t("Let’s talk.")}</h2>
-            <p className="lede">{t("I’m looking for data and AI roles, especially in Taiwan, where I hold a work permit. Email is the fastest way to reach me.")}</p>
+            <p className="lede">{t("Any questions? Reach me at")} <a href={`mailto:${person.email}`}>{person.email}</a>{lang === 'zh' ? '。' : '.'} {t("I’m open to data and AI roles, especially in Taiwan, where I hold a work permit.")}</p>
           </div>
           <div className="contact-side">
             <a className="btn btn-primary btn-lg" href={`mailto:${person.email}`}>{person.email}</a>
@@ -32,7 +32,7 @@ export default function Footer() {
         </div>
       </section>
       <div className="container footer-row">
-        <p>© {now.getFullYear()} Alejandro Cortés · {t('Names and values in every work screenshot are fictional.')}</p>
+        <p>© {now.getFullYear()} Alejandro Cortés</p>
         <ul>
           <li><a href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
           <li><a href={person.github} target="_blank" rel="noreferrer">GitHub</a></li>

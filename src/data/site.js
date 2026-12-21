@@ -115,54 +115,54 @@ export const chapters = [
     title: 'Back home, building for healthcare',
     body: 'In 2025 I returned to Honduras and joined a US healthcare company. I build reports and automation, a CPT code model now in production, and AI assistant prototypes.',
     took: 'The factory-floor habit still holds: follow the system from its inputs to the people who use it, and keep a person in charge of the decision.',
-    image: '/work/powerbi/01-clinical-operations.webp', caption: 'Clinical Operations report (fictional data)', shot: true,
+    image: '/work/powerbi/01-clinical-operations.webp', caption: 'Clinical Operations report', shot: true,
     link: ['/work', 'See the work'],
   },
 ]
 
 // ---------------- Work ----------------
 export const stats = [
-  ['~20', 'Power BI reports built with SQL, data modeling and DAX'],
-  ['550K+', 'clinical encounters across those reports'],
-  ['93.7%', 'of suggested CPT codes matched billed codes on 12,676 held-out notes'],
-  ['10+ hrs', 'staff time saved a week (estimated) by report automation'],
+  ['~20', 'Power BI reports (SQL, data models, DAX)'],
+  ['550K+', 'clinical encounters in those reports'],
+  ['93.7%', 'of CPT suggestions matched billed codes (12,676 held-out notes)'],
+  ['10+ hrs', 'staff hours saved weekly by automation (estimate)'],
 ]
 
 export const pbiViews = [
-  ['Operations', 'Clinical Operations', 'Pick a visit type, spot a dip in daily visits, then find the facilities behind it.'],
-  ['Operations', 'Facility Encounter Volume | Weekly', 'Compare facilities week by week to spot changes in workload.'],
-  ['Operations', 'Operations Report', 'Compare monthly visits, billed encounters and payments.'],
-  ['Operations', 'Clinical Instability Review', 'An Isolation Forest scores encounters on 17 features — vital signs, their change for the patient, and diagnoses — and flags unusual ones for review. A signal to look, never a diagnosis.'],
-  ['Operations', 'Clinical Instability Review', 'Each dot is an encounter. Points past either threshold go to priority review, and the table shows why each was flagged.'],
-  ['Operations', 'Forecasting Encounters', 'A 30-day forecast per facility, refreshed daily. Ridge regression handles weekday and holiday effects; pretrained TimesFM 2.5 forecasts the rest, with an 80% range.'],
-  ['Remote monitoring', 'Patient Follow-up List', 'Compare measured days with the two monitoring targets and see which technician owns each follow-up.'],
-  ['Remote monitoring', 'All Patients Vital Signals by Facility', 'Compare oxygen-saturation trends by patient at one facility (invented readings).'],
-  ['Census & QA', 'Census Overview', 'Separate visits that never took place from documentation that is still open.'],
+  ['Operations', 'Clinical Operations', 'Spot a dip in daily visits and find the facilities behind it.'],
+  ['Operations', 'Facility Encounter Volume | Weekly', 'Week-by-week workload by facility.'],
+  ['Operations', 'Operations Report', 'Monthly visits, billed encounters and payments.'],
+  ['Operations', 'Clinical Instability Review', 'An Isolation Forest scores encounters on 17 features (vitals, their change, diagnoses) and flags unusual ones for review.'],
+  ['Operations', 'Clinical Instability Review', 'Each dot is an encounter. Past either threshold means priority review; the table shows why.'],
+  ['Operations', 'Forecasting Encounters', 'A 30-day forecast per facility, refreshed daily, with an 80% range.'],
+  ['Remote monitoring', 'Patient Follow-up List', 'Measured days against both monitoring targets, and who owns each follow-up.'],
+  ['Remote monitoring', 'All Patients Vital Signals by Facility', 'Oxygen-saturation trends by patient at one facility.'],
+  ['Census & QA', 'Census Overview', 'Separates missed visits from notes still open.'],
   ['Census & QA', 'Providers’ Encounter Analysis', 'Compare provider workloads and status counts.'],
-  ['Census & QA', 'QAs’ Hours Analysis', 'Separate QA review time from the wait between upload and completion.'],
-  ['Census & QA', 'Encounter Detail', 'Filter by date, facility or code to inspect the encounters behind the totals.'],
+  ['Census & QA', 'QAs’ Hours Analysis', 'Separates QA review time from waiting time.'],
+  ['Census & QA', 'Encounter Detail', 'The encounters behind the totals, by date, facility or code.'],
   ['Census & QA', 'Late Notes Dashboard', 'Find pending notes by provider, service date and facility.'],
-  ['Billing & finance', 'Revenue Cycle KPIs', 'Compare monthly payments and the most common denial reasons.'],
-  ['Billing & finance', 'State–Provider Encounters', 'Drill down from a state to the facility, visit type and provider behind a charge or payment.'],
-  ['Billing & finance', 'USA Encounter Overview', 'Explore visit volume by state, then filter the table below.'],
+  ['Billing & finance', 'Revenue Cycle KPIs', 'Monthly payments and top denial reasons.'],
+  ['Billing & finance', 'State–Provider Encounters', 'Drill from a state down to the facility, visit type and provider.'],
+  ['Billing & finance', 'USA Encounter Overview', 'Visit volume by state, with a filterable table.'],
 ].map(([group, title, caption], i) => {
   const slug = ['clinical-operations', 'weekly-volume', 'operations-report', 'instability-review', 'instability-detail', 'forecasting', 'follow-up-list', 'vital-signs', 'census-overview', 'provider-encounters', 'qa-hours', 'encounter-detail', 'late-notes', 'revenue-kpis', 'state-provider', 'encounter-map'][i]
   return { group, title, caption, src: `/work/powerbi/${String(i + 1).padStart(2, '0')}-${slug}.webp` }
 })
 
 export const assistantViews = [
-  ['Overview', 'One place to ask', 'Ask about encounter data or clinical notes in one chat. The router picks the source.', 'overview'],
-  ['Data agent', 'Counting patients', 'The SQL agent counts distinct patients, even when someone had several visits. The query is one click away.', 'data-agent1'],
-  ['Data agent', 'Comparing visit trends', 'Monthly visits by type. The chart is checked against the result, and the unfinished month is flagged.', 'data-agent2'],
+  ['Overview', 'One place to ask', 'One chat for encounter data and clinical notes; the router picks the source.', 'overview'],
+  ['Data agent', 'Counting patients', 'Counts distinct patients, not visits. The query is one click away.', 'data-agent1'],
+  ['Data agent', 'Comparing visit trends', 'Monthly visits by type, with the unfinished month flagged.', 'data-agent2'],
   ['Data agent', 'Ranking facilities', 'Each bar is a facility’s total visits; colors show the mix of visit types.', 'data-agent3'],
-  ['RAG', 'Reading the source', 'Each citation opens the passage behind the answer. Only cited sources are shown.', 'rag1'],
-  ['RAG', 'Filtering by facility and date', 'The assistant shows the filters it applied and separates reported symptoms from denials.', 'rag2'],
-  ['Router', 'Out of scope', 'Questions outside visits and notes get a short explanation of what the app can answer.', 'out-of-scope'],
+  ['RAG', 'Reading the source', 'Each citation opens the passage behind the answer.', 'rag1'],
+  ['RAG', 'Filtering by facility and date', 'Shows the filters applied and separates reported symptoms from denials.', 'rag2'],
+  ['Router', 'Out of scope', 'Off-topic questions get a note on what the app can answer.', 'out-of-scope'],
 ].map(([group, title, caption, f]) => ({ group, title, caption, src: `/work/assistant/${f}.webp` }))
 
 export const cptChecks = [
-  { group: 'Decision 1.1', title: 'Selected level too high', caption: 'The provider chose 99310. The note supports 99309, and the outlined panel lists what’s missing.', src: '/work/cpt/too-high.webp' },
-  { group: 'Decision 1.1', title: 'Selected level too low', caption: 'The provider chose 99307. The outlined findings may support 99309; the provider can keep 99307.', src: '/work/cpt/too-low.webp' },
+  { group: 'Decision 1.1', title: 'Selected level too high', caption: 'The provider chose 99310; the note supports 99309. The panel lists what’s missing.', src: '/work/cpt/too-high.webp' },
+  { group: 'Decision 1.1', title: 'Selected level too low', caption: 'The provider chose 99307; the outlined findings may support 99309.', src: '/work/cpt/too-low.webp' },
 ]
 
 export const projects = [
@@ -174,10 +174,10 @@ export const projects = [
 ]
 
 export const earlier = [
-  ['Industrial automation', 'Ingea, Honduras · 2018–2021', 'Migrated a cement-block line to a new PLC with HMI, built PLC control for a textile roller, and deployed Schneider Power Monitoring Expert feeding a SQL database, dashboards and billing reports.'],
+  ['Industrial automation', 'Ingea, Honduras · 2018–2021', 'PLC and HMI work on production lines, and Schneider power monitoring feeding a SQL database, dashboards and billing reports.'],
   ['Research', 'NTHU · 2021–2023', 'Thesis on product-review bias detection. Coauthor, “Introducing Simplicity in Document Summarization by Leveraging Coreference and Pseudo-Summary,” TAAI 2022.'],
-  ['Course projects', 'NTHU', 'EEG emotion classification (random forest and CNN, 97% accuracy) and wafer-defect classification with CNNs on imbalanced classes.', ['https://github.com/alexcortes18/bci-emotion-classification', 'EEG notebooks']],
-  ['Data engineering intern', 'IBM Taiwan · summer 2022', 'Python on AWS Lambda orchestrating Glue jobs, and Redshift procedures for customer behavior indicators.'],
+  ['Course projects', 'NTHU', 'EEG emotion classification (97% accuracy) and wafer-defect classification with CNNs.', ['https://github.com/alexcortes18/bci-emotion-classification', 'EEG notebooks']],
+  ['Data engineering intern', 'IBM Taiwan · summer 2022', 'AWS Lambda, Glue and Redshift pipelines for customer behavior metrics.'],
   ['AI trainer', 'Outlier · 2024–2025', 'Evaluated AI-generated code and wrote test cases.'],
 ]
 

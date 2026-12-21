@@ -5,8 +5,8 @@ import Cover from '../components/Cover.jsx'
 import { useLightbox } from '../components/Lightbox.jsx'
 
 const cptScreens = [
-  { group: 'Decision 1.1', title: 'Asking for suggestions', caption: 'The clinician clicks Suggest CPT(s) while writing the note.', src: '/work/cpt/before.webp' },
-  { group: 'Decision 1.1', title: 'Suggested codes', caption: 'Procedure codes and the supported visit level, each with a probability. The clinician adds the codes they agree with.', src: '/work/cpt/after.webp' },
+  { group: 'Decision 1.1', title: 'Asking for suggestions', caption: 'The clinician asks for suggestions while writing the note.', src: '/work/cpt/before.webp' },
+  { group: 'Decision 1.1', title: 'Suggested codes', caption: 'Procedure codes and the visit level, each with a probability. The clinician adds the ones they agree with.', src: '/work/cpt/after.webp' },
   ...cptChecks,
 ]
 
@@ -69,7 +69,7 @@ export default function Work() {
       <section className="container page-head" aria-labelledby="work-title">
         <p className="kicker">{t("Selected work · 2025 to today")}</p>
         <h1 id="work-title">{t("Analytics, models and assistants for healthcare teams")}</h1>
-        <p className="lede">{t("Most of this work comes from my current role at a US healthcare company. Each project shows its real stage: in use, in production, being finalized or prototype. Names and values in every screenshot are fictional; the report designs are the originals.")}</p>
+        <p className="lede">{t("Work from my current role at a US healthcare company, each labeled with its real stage. Screenshots use de-identified data.")}</p>
       </section>
       </Cover>
 
@@ -97,18 +97,18 @@ export default function Work() {
       {/* 01 CPT */}
       <article id="cpt" className="container case" aria-labelledby="cpt-title">
         <CaseHead n="01" kicker="Machine learning" title={<span id="cpt-title">{t("CPT code prediction")}</span>} chips={['In production', 'Testing soon']}
-          summary="Suggests CPT codes from the visit note when the clinician asks. The current model runs in production; the next version checks the note against the AMA rules instead of imitating past billing." />
+          summary="Suggests CPT codes from the visit note. The current model is in production; the next one checks notes against AMA rules instead of copying past billing." />
 
         <div className="case-part">
           <div className="case-notes">
             <h3>{t('Current model')} <Chip>In production</Chip></h3>
             <Notes rows={[
-              ['Problem', 'Every visit note needs CPT codes: a visit level, plus procedures such as a chest ultrasound. Most of the evidence is already in the note.'],
+              ['Problem', 'Every visit needs CPT codes, and the evidence is already in the note.'],
               ['Approach', [
-                'Clicking Suggest CPT(s) turns the note’s free text into TF-IDF features.',
-                'One logistic-regression classifier per code, each with its own threshold tuned to keep validation precision at 80% or higher.',
+                'The note’s text becomes TF-IDF features.',
+                'One logistic-regression classifier per code, each tuned to 80%+ validation precision.',
                 'Billing rules keep exactly one visit level.',
-                'Each suggestion shows the words that raised its score, and the clinician decides.',
+                'Each suggestion shows the words behind it; the clinician decides.',
               ]],
               ['Stack', 'Python · scikit-learn · TF-IDF · One-vs-rest logistic regression'],
             ]} />
@@ -116,7 +116,7 @@ export default function Work() {
           <div className="case-media">
             <div className="result">
               <p className="result-n">93.7%</p>
-              <p>{t("of the codes it suggested matched the billed codes, on 12,676 held-out notes.")}</p>
+              <p>{t("of suggested codes matched billed codes on 12,676 held-out notes.")}</p>
             </div>
             <Flow label="How the current model works" steps={[
               ['Past notes and billed codes'], ['TF-IDF features'], ['One classifier per code'], ['Billing rules'], ['The clinician decides'],
@@ -124,8 +124,8 @@ export default function Work() {
             <aside className="callout">
               <p className="callout-title">{t("Where it falls short")}</p>
               <ul>
-                <li>{t("Only 12 of 37 codes clear the precision bar. Some codes have too few examples to train on.")}</li>
-                <li>{t("A default level like 99309 is often billed even when the note supports another level, so the model learns that habit.")}</li>
+                <li>{t("Only 12 of 37 codes clear the precision bar; some have too few examples.")}</li>
+                <li>{t("Default levels like 99309 are often billed regardless of the note, and the model learns that habit.")}</li>
               </ul>
             </aside>
           </div>
@@ -137,12 +137,12 @@ export default function Work() {
             <Notes rows={[
               ['Problem', 'The current model copies billing habits and can’t say what documentation is missing.'],
               ['Approach', [
-                'Microsoft Decision 1.1 answers typed questions about the note, each with a probability, in seconds.',
-                'For the visit level it answers 34 questions on visit type, problems, data and risk. Python rules based on the AMA E/M table turn the answers into a level, so every code traces back to findings.',
+                'Microsoft Decision 1.1 answers set questions about the note, each with a probability.',
+                '34 questions cover visit type, problems, data and risk. Python rules from the AMA E/M table turn the answers into a visit level that traces back to findings.',
                 'Procedure codes get one question each.',
-                'A separate language model explains gaps, quoting the note. It never chooses the code; the provider decides.',
+                'A language model explains gaps, quoting the note, but never picks the code.',
               ]],
-              ['Result', 'Not yet. Integrated testing starts soon, and I’m not claiming results until then.'],
+              ['Result', 'None yet; integrated testing starts soon.'],
               ['Stack', 'Microsoft Decision 1.1 · Python · AMA E/M rules · Language model'],
             ]} />
           </div>
@@ -159,13 +159,13 @@ export default function Work() {
         <div className="case-part">
           <div className="case-notes">
             <Notes rows={[
-              ['Problem', 'Staff ask both counting and reading questions. SQL can’t read note text, and retrieval reads only about ten excerpts, so it can’t count.'],
+              ['Problem', 'Staff ask counting and reading questions. SQL can’t read notes; retrieval can’t count.'],
               ['Approach', [
-                'A router sends each question to one agent, or explains what the app can’t answer.',
-                'The data agent writes one SELECT against a curated view. A SQL parser checks it, and PostgreSQL runs it read-only with a timeout and a row cap.',
-                'The note agent searches 436,569 chunks from 50,000 completed notes and shows only the passages it cites.',
+                'A router sends each question to the right agent.',
+                'The data agent writes one SELECT on a curated view, checked by a SQL parser and run read-only with a timeout and row cap.',
+                'The note agent searches 436,569 chunks from 50,000 notes and shows only the passages it cites.',
               ]],
-              ['Result', 'The router chose the right agent for 41 of 42 labeled test questions, and offline tests cover the SQL guard and citations. It runs locally in Streamlit; privacy and security review come before wider use.'],
+              ['Result', 'The router picked the right agent for 41 of 42 test questions. It runs locally in Streamlit; wider use waits on privacy and security review.'],
               ['Stack', 'Python · Streamlit · LangChain + OpenAI · Chroma · PostgreSQL · Plotly'],
             ]} />
           </div>
@@ -186,17 +186,17 @@ export default function Work() {
       {/* 03 Power BI */}
       <article id="power-bi" className="container case" aria-labelledby="pbi-title">
         <CaseHead n="03" kicker="Analytics" title={<span id="pbi-title">{t("Power BI reporting")}</span>} chips={['In use']}
-          summary="About 20 reports that give billing, audit, QA and management teams one place to explore 550K+ clinical encounters." />
+          summary="About 20 reports where billing, audit, QA and management explore 550K+ clinical encounters." />
         <div className="case-part case-part-wide">
           <div className="case-notes">
             <Notes rows={[
               ['Problem', 'Four teams needed answers from the same encounter data.'],
-              ['Approach', 'Reports on SQL, data models and DAX, covering operations, remote monitoring, census and QA, billing and finance.'],
+              ['Approach', 'SQL, data models and DAX across operations, remote monitoring, census and QA, and billing.'],
               ['Inside the reports', [
-                'Forecasting encounters: a daily 30-day forecast per facility. Ridge regression handles weekday and holiday effects; Google’s pretrained TimesFM 2.5 forecasts the rest, with an 80% range.',
-                'Clinical instability review: an Isolation Forest flags unusual encounters for review. It is a signal to look, never a diagnosis or a probability.',
+                'Forecasting: a daily 30-day forecast per facility, with Ridge regression for weekday and holiday effects and Google’s TimesFM 2.5 for the rest.',
+                'Instability review: an Isolation Forest flags unusual encounters for a closer look, never a diagnosis.',
               ]],
-              ['Result', 'Measured by reach: billing, audit, QA and management teams use them.'],
+              ['Result', 'In use by billing, audit, QA and management teams.'],
               ['Stack', 'Power BI · DAX · SQL · Data modeling'],
             ]} />
           </div>
@@ -214,8 +214,8 @@ export default function Work() {
           <div className="case-notes">
             <Notes rows={[
               ['Problem', 'Recurring reports had to be exported, formatted and sent by hand.'],
-              ['Approach', 'The patient follow-up list is one of several reports I automated. Power BI exports it, Power Automate sends the rows in batches to an Excel Office Script that builds and formats the workbook, and the team receives it by email on schedule.'],
-              ['Result', 'An estimated 10+ staff hours saved each week across all of them. An estimate, not a time study.'],
+              ['Approach', 'Power BI exports the data, Power Automate batches the rows into an Excel Office Script that builds the workbook, and the team gets it by email on schedule.'],
+              ['Result', 'An estimated 10+ staff hours saved each week.'],
               ['Stack', 'Power BI · Power Automate · Excel Office Scripts'],
             ]} />
           </div>
@@ -235,12 +235,12 @@ export default function Work() {
         <div className="case-part">
           <div className="case-notes">
             <Notes rows={[
-              ['Problem', 'During a visit, a clinician may need a quick answer from the chart, such as current medications, without stopping to type.'],
+              ['Problem', 'Mid-visit, a clinician may need a quick answer from the chart, like current medications, without typing.'],
               ['Approach', [
-                'I integrated a voice call into the note page. The browser streams audio to OpenAI’s GPT Realtime model.',
-                'Visit questions go to the note assistant, which reads the transcript, chart and notes.',
-                'The voice layer is instructed to keep numbers, units and negations intact.',
-                'The call ends when visit recording starts, so its speech never enters the clinical transcript.',
+                'A voice call in the note page streams audio to OpenAI’s GPT Realtime model.',
+                'Questions go to the note assistant, which reads the transcript and chart.',
+                'It is instructed to keep numbers, units and negations intact.',
+                'The call ends when visit recording starts, so it never enters the transcript.',
               ]],
               ['Result', 'Not measured yet; this is a working demo.'],
               ['Stack', 'OpenAI GPT Realtime · Django · Browser audio streaming'],
