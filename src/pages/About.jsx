@@ -39,7 +39,7 @@ function Mosaic({ items, label }) {
 export default function About() {
   return (
     <>
-      <Cover>
+      <Cover side="right">
       <section className="container about-hero" aria-labelledby="about-title">
         <figure className="about-portrait">
           <Img src="/about/portrait.webp" alt="Portrait of Alejandro Cortés" eager fetchpriority="high" />

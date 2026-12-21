@@ -8,7 +8,7 @@ import { useTheme } from './ui.jsx'
 const ROTATE_MS = 15000
 let visit = Math.floor(Math.random() * 1000)
 
-export default function Cover({ children }) {
+export default function Cover({ children, side = 'left' }) {
   const [theme] = useTheme()
   const list = covers[theme]
   const [start] = useState(() => visit++)
@@ -66,7 +66,7 @@ export default function Cover({ children }) {
   // keep each layer's key tied to its step so the outgoing photo is never remounted
   const shown = [step.prev !== null && { i: prev, k: step.prev }, { i: cur, k: step.cur }].filter(Boolean)
   return (
-    <div className="cover" ref={box}>
+    <div className={`cover${side === 'right' ? ' text-right' : ''}`} ref={box}>
       <div className="cover-media" aria-hidden="true">
         <div className="cover-track" ref={media}>
           {shown.map(({ i, k }) => (

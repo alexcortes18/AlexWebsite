@@ -3,6 +3,9 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { nav, person } from '../data/site.js'
 import { useTheme } from './ui.jsx'
 
+// after a mouse click, drop focus so no focus ring lingers; keyboard focus is kept
+const dropMouseFocus = e => { if (e.detail > 0) e.currentTarget.blur() }
+
 function PhotoButton() {
   return (
     <button type="button" className="theme-toggle photo-btn" onClick={() => window.dispatchEvent(new Event('cover:next'))} aria-label="Show another background photo" title="Another photo">
@@ -67,7 +70,7 @@ export default function Header() {
           Alejandro Cortés
         </Link>
         <nav aria-label="Primary" className="nav-desktop">
-          {nav.map(n => <NavLink key={n.to} to={n.to} end={n.end} className="nav-link">{n.label}</NavLink>)}
+          {nav.map(n => <NavLink key={n.to} to={n.to} end={n.end} className="nav-link" onClick={dropMouseFocus}>{n.label}</NavLink>)}
         </nav>
         <PhotoButton />
         <ThemeToggle />
