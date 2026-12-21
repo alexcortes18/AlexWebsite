@@ -47,7 +47,7 @@ export default function About() {
           <Img src="/about/portrait.webp" alt={t("Portrait of Alejandro Cortés")} eager fetchpriority="high" />
         </figure>
         <div className="about-intro">
-          <p className="kicker">{t("About")}</p>
+          <p className="kicker">{t("About me")}</p>
           <h1 id="about-title">{t("From factory floors to clinical data.")}</h1>
           <p className="lede">{t("I’m Alex Cortés, an engineer from San Pedro Sula, Honduras. I trained in mechatronics, lived in Taiwan for four years, and now work in Honduras on data and AI for healthcare. I like tracing a system from its inputs to the people who use it.")}</p>
           <dl className="about-facts">

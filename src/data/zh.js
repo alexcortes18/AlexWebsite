@@ -2,14 +2,12 @@
 export default {
   "Data & AI engineer": "資料與 AI 工程師",
   "Journey": "旅程",
-  "About": "關於我",
   "Work": "作品",
   "Photography": "攝影",
   "Alejandro Cortés · Data & AI engineer": "Alejandro Cortés（歌泰茲）· 資料與 AI 工程師",
   "From industrial automation in Honduras to a master’s in Taiwan, and now data and AI for healthcare.": "從宏都拉斯的工業自動化，到在臺灣攻讀碩士，再到如今為醫療團隊打造資料與 AI 工具。",
   "Work · Alejandro Cortés": "作品 · Alejandro Cortés",
   "Power BI reporting, report automation, a CPT code model in production, and AI assistant prototypes for clinical teams.": "Power BI 報表、報表自動化、已上線的 CPT 代碼模型，以及為臨床團隊打造的 AI 助理原型。",
-  "About · Alejandro Cortés": "關於我 · Alejandro Cortés",
   "Engineer from San Pedro Sula, Honduras. Four years in Taiwan, a camera and a 125 cc scooter.": "來自宏都拉斯汕埠的工程師。在臺灣生活四年，帶著一台相機和一台 125cc 機車。",
   "Photography · Alejandro Cortés": "攝影 · Alejandro Cortés",
   "Photographs from four years in Taiwan, and a few from Honduras and Spain.": "在臺灣四年拍下的照片，以及幾張來自宏都拉斯與西班牙的作品。",
@@ -459,4 +457,6 @@ export default {
   "CNNs": "CNN 卷積神經網路",
   "PLC": "PLC 可程式控制器",
   "HMI": "HMI 人機介面",
+  "About me": "關於我",
+  "About me · Alejandro Cortés": "關於我 · Alejandro Cortés",
 }

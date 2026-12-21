@@ -8,7 +8,7 @@ import { useLightbox } from '../components/Lightbox.jsx'
 
 const NEXT = [
   { to: '/work', kicker: 'Work', title: 'Reports, models and assistants', text: 'Five projects from my current role, each labeled with its real stage.', img: '/work/cpt/after.webp', shot: true },
-  { to: '/about', kicker: 'About', title: 'Engineer, student, teacher', text: 'Factory floors in Honduras, a master’s in Hsinchu, and how I work.', img: '/about/portrait.webp', pos: '50% 22%' },
+  { to: '/about', kicker: 'About me', title: 'Engineer, student, teacher', text: 'Factory floors in Honduras, a master’s in Hsinchu, and how I work.', img: '/about/portrait.webp', pos: '50% 22%' },
   { to: '/photography', kicker: 'Photography', title: 'Four years with a camera', text: 'Taiwan from a 125 cc scooter, New York in spring, and home.', img: '/frames/fav/alishan-train.webp' },
 ]
 

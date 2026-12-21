@@ -12,7 +12,7 @@ export const person = {
 
 export const nav = [
   { to: '/', label: 'Journey', end: true },
-  { to: '/about', label: 'About' },
+  { to: '/about', label: 'About me' },
   { to: '/work', label: 'Work' },
   { to: '/photography', label: 'Photography' },
 ]
@@ -20,7 +20,7 @@ export const nav = [
 export const titles = {
   '/': ['Alejandro Cortés · Data & AI engineer', 'From industrial automation in Honduras to a master’s in Taiwan, and now data and AI for healthcare.'],
   '/work': ['Work · Alejandro Cortés', 'Power BI reporting, report automation, a CPT code model in production, and AI assistant prototypes for clinical teams.'],
-  '/about': ['About · Alejandro Cortés', 'Engineer from San Pedro Sula, Honduras. Four years in Taiwan, a camera and a 125 cc scooter.'],
+  '/about': ['About me · Alejandro Cortés', 'Engineer from San Pedro Sula, Honduras. Four years in Taiwan, a camera and a 125 cc scooter.'],
   '/admin': ['Admin · Alejandro Cortés', 'Photo review'],
   '/photography': ['Photography · Alejandro Cortés', 'Photographs from four years in Taiwan, and a few from Honduras and Spain.'],
 }

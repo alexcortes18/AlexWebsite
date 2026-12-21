@@ -720,3 +720,10 @@ a.link-arrow[href^="#"]:hover span { transform: translate(0, 3px); }
 .toolkit li { padding: 5px 11px; border: 1px solid var(--line-2); border-radius: 999px; font-size: var(--fs-small); color: var(--ink-2); }
 @media (max-width: 859px) { .toolkit dl { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 559px) { .toolkit dl { grid-template-columns: 1fr; } }
+
+/* "About me" made the desktop nav too wide for tablets: use the menu below 960px */
+.nav-link, .wordmark { white-space: nowrap; }
+@media (max-width: 959px) {
+  .nav-desktop, .header-cta, .admin-btn { display: none; }
+  .menu-btn { display: inline-flex; }
+}
