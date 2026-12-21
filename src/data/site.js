@@ -193,7 +193,7 @@ export const favorites = [
   ['ny-plane', 'A plane at dusk', 'New York'],
 ].map(([name, title, place]) => ({ src: `/frames/fav/${name}.webp`, title, place, fav: true }))
 
-// Thirty more, voted on by ten review agents across Alex's camera folders (Dec 2026).
+// More photos, voted on by ten review agents across Alex's camera folders (Dec 2026).
 export const picks = [
   ['rainbow-in-the-falls', 'Rainbow in the falls', 'Pulhapanzak, Honduras', 'Honduras'],
   ['arcade-light-and-shadow', 'Arcade light and shadow', 'Aranjuez, Spain', 'Spain'],
@@ -201,7 +201,6 @@ export const picks = [
   ['liberty-under-clouds', 'Liberty under clouds', 'New York Harbor', 'New York'],
   ['hieroglyphic-stairway-in-gold', 'Hieroglyphic Stairway in gold', 'Copán Ruinas, Honduras', 'Honduras'],
   ['metropolis-on-gran-via', 'Metropolis on Gran Vía', 'Madrid, Spain', 'Spain'],
-  ['stilt-elephants-at-sea', 'Stilt elephants at sea', 'Phu Quoc, Vietnam', 'Vietnam'],
   ['osaka-castle-in-autumn', 'Osaka Castle in autumn', 'Osaka, Japan', 'Japan'],
   ['golden-hour-over-jakarta', 'Golden hour over Jakarta', 'Jakarta, Indonesia', 'Indonesia'],
   ['inside-the-oculus', 'Inside the Oculus', 'Lower Manhattan', 'New York'],
@@ -249,6 +248,6 @@ export const photos = [...favorites, ...picks, ...archive]
 const pick = (list, names) => names.map(n => list.find(p => p.src.includes(`/${n}.webp`)))
 export const series = [
   { id: 'new-york', title: 'New York', note: 'Three days in May 2026, with a Canon EOS 700D.', items: pick(favorites, ['ny-manhattan-bridge', 'ny-brooklyn-bridge', 'ny-skyline', 'ny-chinatown', 'ny-reservoir', 'ny-subway', 'ny-elevated', 'ny-looking-up', 'ny-dusk-street', 'ny-lanterns']) },
-  { id: 'afield', title: 'Further afield', note: 'Spain, Japan, Vietnam, Indonesia, Panama and home.', items: pick(picks, ['arcade-light-and-shadow', 'osaka-castle-in-autumn', 'stilt-elephants-at-sea', 'golden-hour-over-jakarta', 'a-tanker-in-the-miraflores-locks', 'rainbow-in-the-falls', 'sagrada-familia-through-the-trees', 'deer-in-nara-park', 'hieroglyphic-stairway-in-gold', 'metropolis-on-gran-via']) },
+  { id: 'afield', title: 'Further afield', note: 'Spain, Japan, Indonesia, Panama and home.', items: pick(picks, ['arcade-light-and-shadow', 'osaka-castle-in-autumn', 'golden-hour-over-jakarta', 'a-tanker-in-the-miraflores-locks', 'rainbow-in-the-falls', 'sagrada-familia-through-the-trees', 'deer-in-nara-park', 'hieroglyphic-stairway-in-gold', 'metropolis-on-gran-via']) },
   { id: 'coast', title: 'Coastlines', note: 'Taiwan, from the north coast to Xiaoliuqiu.', items: pick(archive, ['yehliu', 'heping', 'archive-08', 'archive-09', 'kenting', 'xiaoliuqiu']) },
 ]

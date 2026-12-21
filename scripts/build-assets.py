@@ -114,7 +114,6 @@ PICKS = {
     'liberty-under-clouds': '700D EOS/NY 2026/IMG_5633.JPG',
     'hieroglyphic-stairway-in-gold': '700D EOS/Rica and Copan/IMG_5112.JPG',
     'metropolis-on-gran-via': 'Kodak PixPro FZ55/26_10 Spain/100_6542.JPG',
-    'stilt-elephants-at-sea': "Olympus Camera/Rica's Dad Vietnam Trip/P9133290.JPG",
     'osaka-castle-in-autumn': 'Film Pics/Film Pics Japan/000019400024.jpg',
     'golden-hour-over-jakarta': '700D EOS/Indonesia Trip/IMG_3633.JPG',
     'inside-the-oculus': '700D EOS/NY 2026/IMG_5874.JPG',

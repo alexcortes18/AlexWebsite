@@ -21,14 +21,24 @@ export default function Cover({ children }) {
 
   useEffect(() => setStep({ cur: 0, prev: null }), [theme])
 
-  // rotate, but not for reduced motion or while the tab is hidden
+  // rotate (not for reduced motion, not while the tab is hidden); a manual change restarts the clock
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const t = setInterval(() => {
-      if (!document.hidden) setStep(s => ({ cur: s.cur + 1, prev: s.cur }))
-    }, ROTATE_MS)
-    return () => clearInterval(t)
-  }, [theme])
+    let t
+    const tick = () => {
+      if (document.hidden) { t = setTimeout(tick, 2000); return }
+      setStep(s => ({ cur: s.cur + 1, prev: s.cur }))
+    }
+    t = setTimeout(tick, ROTATE_MS)
+    return () => clearTimeout(t)
+  }, [theme, step.cur])
+
+  // the header's "Change photo" button. Only this visitor's browser is affected.
+  useEffect(() => {
+    const next = () => setStep(s => ({ cur: s.cur + 1, prev: s.cur }))
+    window.addEventListener('cover:next', next)
+    return () => window.removeEventListener('cover:next', next)
+  }, [])
 
   // warm the next photo so the crossfade never shows a half-loaded image
   useEffect(() => { new Image().src = list[(cur + 1) % n].src }, [cur, list, n])

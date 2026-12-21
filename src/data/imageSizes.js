@@ -99,7 +99,6 @@ export default {
   '/frames/picks/red-cube-downtown.webp': [2000, 1333],
   '/frames/picks/red-flag-on-the-beach.webp': [2000, 1500],
   '/frames/picks/sagrada-familia-through-the-trees.webp': [1500, 2000],
-  '/frames/picks/stilt-elephants-at-sea.webp': [2000, 1500],
   '/frames/picks/sun-sinking-into-the-strait.webp': [2000, 1333],
   '/frames/picks/taipei-101-in-the-clouds.webp': [2000, 1333],
   '/frames/picks/the-great-tree-of-copan.webp': [2000, 1333],

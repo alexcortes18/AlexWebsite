@@ -3,6 +3,14 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { nav, person } from '../data/site.js'
 import { useTheme } from './ui.jsx'
 
+function PhotoButton() {
+  return (
+    <button type="button" className="theme-toggle photo-btn" onClick={() => window.dispatchEvent(new Event('cover:next'))} aria-label="Show another background photo" title="Another photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="10" r="1.6" /><path d="m4 17 5-4.5 3.5 3 3-2.5L20 17" /></svg>
+    </button>
+  )
+}
+
 function ThemeToggle() {
   const [theme, toggle] = useTheme()
   const night = theme === 'night'
@@ -61,6 +69,7 @@ export default function Header() {
         <nav aria-label="Primary" className="nav-desktop">
           {nav.map(n => <NavLink key={n.to} to={n.to} end={n.end} className="nav-link">{n.label}</NavLink>)}
         </nav>
+        <PhotoButton />
         <ThemeToggle />
         <a className="btn btn-outline btn-sm header-cta" href="#contact">Contact</a>
         <button ref={button} type="button" className="menu-btn" aria-expanded={open} aria-controls="menu-sheet" onClick={() => setOpen(o => !o)}>

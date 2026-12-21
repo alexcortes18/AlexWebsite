@@ -34,7 +34,7 @@ export default function Photography() {
       <section className="container page-head" aria-labelledby="photo-title">
         <p className="kicker">Photography</p>
         <h1 id="photo-title">Photographs from Taiwan and further afield</h1>
-        <p className="lede">Night markets, mountain railways and a lot of coastline in Taiwan, mostly reached by scooter. New York in spring, trips to Spain, Japan, Vietnam, Indonesia and Panama, and home in Honduras. My favorites come first.</p>
+        <p className="lede">Night markets, mountain railways and a lot of coastline in Taiwan, mostly reached by scooter. New York in spring, trips to Spain, Japan, Indonesia and Panama, and home in Honduras. My favorites come first.</p>
       </section>
       </Cover>
 
