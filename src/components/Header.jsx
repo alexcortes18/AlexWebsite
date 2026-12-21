@@ -2,6 +2,21 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { nav, person } from '../data/site.js'
 import { useLang, useTheme } from './ui.jsx'
+import { useAdmin } from './admin.js'
+
+// Small lock that opens /admin (password page). Shows an open lock once this browser is unlocked.
+function AdminButton({ className = 'admin-btn', label }) {
+  const { admin } = useAdmin()
+  return (
+    <Link to="/admin" className={`${className}${admin ? ' is-open' : ''}`} aria-label={admin ? 'Admin (unlocked)' : 'Admin'} title="Admin" onClick={dropMouseFocus}>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="5" y="11" width="14" height="10" rx="2" />
+        <path d={admin ? 'M8 11V7a4 4 0 0 1 7.5-2' : 'M8 11V7a4 4 0 0 1 8 0v4'} />
+      </svg>
+      {label}
+    </Link>
+  )
+}
 
 // after a mouse click, drop focus so no focus ring lingers; keyboard focus is kept
 const dropMouseFocus = e => { if (e.detail > 0) e.currentTarget.blur() }
@@ -89,6 +104,7 @@ export default function Header() {
         <PhotoButton />
         <ThemeToggle />
         <a className="btn btn-outline btn-sm header-cta" href="#contact">{t("Contact")}</a>
+        <AdminButton />
         <button ref={button} type="button" className="menu-btn" aria-expanded={open} aria-controls="menu-sheet" onClick={() => setOpen(o => !o)}>
           <span className="menu-icon" aria-hidden="true" />{open ? t('Close') : t('Menu')}
         </button>
@@ -108,6 +124,7 @@ export default function Header() {
           <a className="btn btn-primary" href={`mailto:${person.email}`}>{t("Email me")}</a>
           <a href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           <a href={person.github} target="_blank" rel="noreferrer">GitHub</a>
+          <AdminButton className="menu-admin" label="Admin" />
         </div>
       </div>
     </>
