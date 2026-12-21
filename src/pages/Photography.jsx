@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
 import { photos, series } from '../data/site.js'
-import { Img, useMedia } from '../components/ui.jsx'
+import { Img, useLang, useMedia } from '../components/ui.jsx'
 import sizes from '../data/imageSizes.js'
 import { useLightbox } from '../components/Lightbox.jsx'
 import Cover from '../components/Cover.jsx'
@@ -15,6 +15,7 @@ export default function Photography() {
   const place = PLACES.includes(params.get('place')) ? params.get('place') : 'All'
   const shown = place === 'All' ? photos : photos.filter(p => p.place === place)
   const open = useLightbox()
+  const { t } = useLang()
   const items = asItems(shown)
   const wide = useMedia('(min-width: 1120px)')
   const mid = useMedia('(min-width: 560px)')
@@ -32,9 +33,9 @@ export default function Photography() {
     <>
       <Cover>
       <section className="container page-head" aria-labelledby="photo-title">
-        <p className="kicker">Photography</p>
-        <h1 id="photo-title">Photographs from Taiwan and further afield</h1>
-        <p className="lede">Night markets, mountain railways and a lot of coastline in Taiwan, mostly reached by scooter. New York in spring, trips to Spain, Japan, Indonesia and Panama, and home in Honduras. My favorites come first.</p>
+        <p className="kicker">{t("Photography")}</p>
+        <h1 id="photo-title">{t("Photographs from Taiwan and further afield")}</h1>
+        <p className="lede">{t("Night markets, mountain railways and a lot of coastline in Taiwan, mostly reached by scooter. New York in spring, trips to Spain, Japan, Indonesia and Panama, and home in Honduras. My favorites come first.")}</p>
       </section>
       </Cover>
 
@@ -43,13 +44,13 @@ export default function Photography() {
         return (
           <section key={s.id} className="series" aria-labelledby={`series-${s.id}`}>
             <div className="container series-head">
-              <h2 id={`series-${s.id}`} className="h3">{s.title}</h2>
-              <p>{s.note}</p>
+              <h2 id={`series-${s.id}`} className="h3">{t(s.title)}</h2>
+              <p>{t(s.note)}</p>
             </div>
             <ul className="container-wide series-row">
               {list.map((c, i) => (
                 <li key={c.src}>
-                  <button type="button" onClick={() => open(list, i)} aria-label={`Enlarge: ${c.title}`}>
+                  <button type="button" onClick={() => open(list, i)} aria-label={`${t('Enlarge')}: ${c.title}`}>
                     <Img src={c.src} alt={c.title} />
                   </button>
                   <span>{c.title}</span>
@@ -61,11 +62,11 @@ export default function Photography() {
       })}
 
       <section className="container gallery" aria-labelledby="all-title">
-        <h2 id="all-title" className="h3 gallery-title">Everything</h2>
-        <div className="filters" role="group" aria-label="Filter by place">
+        <h2 id="all-title" className="h3 gallery-title">{t("Everything")}</h2>
+        <div className="filters" role="group" aria-label={t("Filter by place")}>
           {PLACES.map(p => (
             <button key={p} type="button" aria-pressed={place === p} onClick={() => setParams(p === 'All' ? {} : { place: p }, { replace: true, preventScrollReset: true })}>
-              {p}<span className="filter-count">{p === 'All' ? photos.length : counts[p]}</span>
+              {t(p)}<span className="filter-count">{p === 'All' ? photos.length : counts[p]}</span>
             </button>
           ))}
         </div>
@@ -74,10 +75,10 @@ export default function Photography() {
             <ul key={c}>
               {col.list.map(({ p, i }) => (
                 <li key={p.src}>
-                  <button type="button" onClick={() => open(items, i)} aria-label={`Enlarge: ${p.title}`}>
+                  <button type="button" onClick={() => open(items, i)} aria-label={`${t('Enlarge')}: ${p.title}`}>
                     <Img src={p.src} alt={p.title} />
                   </button>
-                  <p className="photo-cap">{p.title}{(p.where || p.place) && <span>{p.where || p.place}</span>}</p>
+                  <p className="photo-cap">{p.title}{(p.where || p.place) && <span>{t(p.where || p.place)}</span>}</p>
                 </li>
               ))}
             </ul>

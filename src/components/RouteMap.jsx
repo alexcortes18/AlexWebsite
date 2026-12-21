@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import geo from '../map/geo.js'
 import { chapters } from '../data/site.js'
-import { useMedia } from './ui.jsx'
+import { useLang, useMedia } from './ui.jsx'
 
 // Two atlas plates (Taiwan, Honduras) joined across the Pacific. The rider follows the
 // route as the chapters scroll past, on every leg (the flights are drawn as a lighter line).
@@ -59,6 +59,8 @@ export default function RouteMap({ chaptersRef }) {
   const compact = useMedia('(max-width: 859px)')
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
   const [active, setActive] = useState(0)
+  const { t, lang } = useLang()
+  const zh = lang === 'zh'
   const stage = useRef(null)
   const legs = useRef([])
   const done = useRef([])
@@ -141,8 +143,8 @@ export default function RouteMap({ chaptersRef }) {
     <div className={`map${compact ? ' is-compact' : ''}`} ref={stage} data-place={ch.place}>
       <div className="map-frame">
         <svg viewBox={compact ? '0 92 1000 548' : '0 0 1000 720'} role="img" aria-labelledby="map-title map-desc">
-          <title id="map-title">Route map: Honduras to Taiwan and back</title>
-          <desc id="map-desc">Honduras, 2018 to 2021. Hsinchu, Taiwan, 2021. Taipei, summer 2022. Hsinchu, 2022 to 2023. San Pedro Sula, Honduras, since 2025.</desc>
+          <title id="map-title">{t('Route map: Honduras to Taiwan and back')}</title>
+          <desc id="map-desc">{t('Honduras, 2018 to 2021. Hsinchu, Taiwan, 2021. Taipei, summer 2022. Hsinchu, 2022 to 2023. San Pedro Sula, Honduras, since 2025.')}</desc>
           <defs>
             {Object.entries(geo.plates).map(([id, p]) => (
               <clipPath id={`clip-${id}`} key={id}><rect x={p.rect[0]} y={p.rect[1]} width={p.rect[2]} height={p.rect[3]} /></clipPath>
@@ -154,20 +156,20 @@ export default function RouteMap({ chaptersRef }) {
 
           <g aria-hidden="true" className="map-names">
             <g className={activePlate !== 'tw' ? 'is-dim' : ''}>
-              <text className="country" x="196" y="336" textAnchor="middle">TAIWAN</text>
+              {!zh && <text className="country" x="196" y="336" textAnchor="middle">TAIWAN</text>}
               <text className="country country-cn" x="196" y={compact ? 372 : 356} textAnchor="middle">臺灣</text>
-              {!compact && <text className="water" transform="translate(46 372) rotate(-90)" textAnchor="middle">Taiwan Strait</text>}
-              {!compact && <text className="water" transform="translate(330 470) rotate(90)" textAnchor="middle">Philippine Sea</text>}
+              {!compact && <text className="water" transform="translate(46 372) rotate(-90)" textAnchor="middle">{t("Taiwan Strait")}</text>}
+              {!compact && <text className="water" transform="translate(330 470) rotate(90)" textAnchor="middle">{t("Philippine Sea")}</text>}
             </g>
             <g className={activePlate !== 'hn' ? 'is-dim' : ''}>
-              <text className="country" x="712" y="372" textAnchor="middle">HONDURAS</text>
-              {!compact && <text className="water" x="860" y="214" textAnchor="middle">Caribbean Sea</text>}
-              {!compact && <text className="water" x="520" y="532" textAnchor="middle">Pacific Ocean</text>}
+              <text className="country" x="712" y="372" textAnchor="middle">{zh ? '宏都拉斯' : 'HONDURAS'}</text>
+              {!compact && <text className="water" x="860" y="214" textAnchor="middle">{t("Caribbean Sea")}</text>}
+              {!compact && <text className="water" x="520" y="532" textAnchor="middle">{t("Pacific Ocean")}</text>}
               {!compact && geo.plates.hn.neighbors.filter(n => NB_NAMES[n.code]).map(n => (
-                <text key={n.code} className="nb-label" x={n.x + NB_NUDGE[n.code][0]} y={n.y + NB_NUDGE[n.code][1]} textAnchor="middle">{NB_NAMES[n.code].toUpperCase()}</text>
+                <text key={n.code} className="nb-label" x={n.x + NB_NUDGE[n.code][0]} y={n.y + NB_NUDGE[n.code][1]} textAnchor="middle">{zh ? t(NB_NAMES[n.code]) : NB_NAMES[n.code].toUpperCase()}</text>
               ))}
             </g>
-            {!compact && <text className="gutter-label" transform="translate(406 342) rotate(-90)" textAnchor="middle">Pacific Ocean · ≈14,500 km</text>}
+            {!compact && <text className="gutter-label" transform="translate(406 342) rotate(-90)" textAnchor="middle">{t("Pacific Ocean · ≈14,500 km")}</text>}
           </g>
 
           <g aria-hidden="true">
@@ -181,7 +183,7 @@ export default function RouteMap({ chaptersRef }) {
               {Object.entries(geo.spots).map(([name, [x, y]]) => (
                 <g key={name}>
                   <circle cx={x} cy={y} r="3" />
-                  <text x={x + SPOT_SIDE[name] * 7} y={y + 3.5} textAnchor={SPOT_SIDE[name] > 0 ? 'start' : 'end'}>{name}</text>
+                  <text x={x + SPOT_SIDE[name] * 7} y={y + 3.5} textAnchor={SPOT_SIDE[name] > 0 ? 'start' : 'end'}>{t(name)}</text>
                 </g>
               ))}
             </g>
@@ -191,13 +193,13 @@ export default function RouteMap({ chaptersRef }) {
             const [x, y] = S[key]
             const on = ch.stop === key
             return (
-              <a key={key} href={st.href} className={`stop${on ? ' is-active' : ''}`} data-place={st.place} aria-label={`${st.name}, chapter ${st.nums}`}>
+              <a key={key} href={st.href} className={`stop${on ? ' is-active' : ''}`} data-place={st.place} aria-label={`${t(st.name)}, ${t('chapter')} ${st.nums}`}>
                 <circle className="stop-hit" cx={x} cy={y} r={20 * Math.min(k, 1.6)} />
                 {on && <circle key={active} className="stop-ring" cx={x} cy={y} r={7 * k} />}
                 <circle className="stop-dot" cx={x} cy={y} r={6 * k} />
                 <text className="stop-label" x={x + st.lx * k} y={y + st.ly * k} textAnchor={st.anchor}>
                   {!compact && <tspan className="stop-num">{st.nums} </tspan>}
-                  {st.name.toUpperCase()}{!compact && st.cn ? ` ${st.cn}` : ''}
+                  {zh ? (st.cn || t(st.name)) : st.name.toUpperCase()}{!zh && !compact && st.cn ? ` ${st.cn}` : ''}
                 </text>
               </a>
             )
@@ -215,32 +217,32 @@ export default function RouteMap({ chaptersRef }) {
           <>
             <div className="map-legend" aria-live="polite">
               <p className="legend-num"><span>{num}</span> / 05</p>
-              <p className="legend-place" key={active}>{ch.where}</p>
-              <p className="legend-meta">{ch.where.includes(',') ? `${COORDS[ch.stop]} · ` : ''}{ch.when}</p>
+              <p className="legend-place" key={active}>{t(ch.where)}</p>
+              <p className="legend-meta">{ch.where.includes(',') ? `${COORDS[ch.stop]} · ` : ''}{t(ch.when)}</p>
             </div>
             <div className="map-rail">
               <ol>
                 {chapters.map((c, i) => (
                   <li key={c.id} data-place={c.place}>
-                    <a href={`#${c.id}`} aria-current={i === active ? 'step' : undefined} aria-label={`${String(i + 1).padStart(2, '0')}: ${RAIL[i]}`}>
+                    <a href={`#${c.id}`} aria-current={i === active ? 'step' : undefined} aria-label={`${String(i + 1).padStart(2, '0')}: ${t(RAIL[i])}`}>
                       <span className="rail-n">0{i + 1}</span>
-                      <span className="rail-t">{RAIL[i]}</span>
+                      <span className="rail-t">{t(RAIL[i])}</span>
                     </a>
                   </li>
                 ))}
               </ol>
               <p className="map-key" aria-hidden="true">
-                <span><i className="key-done" />Travelled</span>
-                <span><i className="key-ahead" />Ahead</span>
-                <span><i className="key-air" />Flight</span>
-                <span><i className="key-spot" />Places I photographed</span>
+                <span><i className="key-done" />{t("Travelled")}</span>
+                <span><i className="key-ahead" />{t("Ahead")}</span>
+                <span><i className="key-air" />{t("Flight")}</span>
+                <span><i className="key-spot" />{t("Places I photographed")}</span>
               </p>
             </div>
           </>
         )}
       </div>
       {compact && (
-        <p className="map-caption" aria-live="polite"><b>{num}</b> / 05 · {ch.where} · {ch.when}</p>
+        <p className="map-caption" aria-live="polite"><b>{num}</b> / 05 · {t(ch.where)} · {t(ch.when)}</p>
       )}
     </div>
   )

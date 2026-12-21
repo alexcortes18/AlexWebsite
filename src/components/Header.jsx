@@ -1,24 +1,36 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { nav, person } from '../data/site.js'
-import { useTheme } from './ui.jsx'
+import { useLang, useTheme } from './ui.jsx'
 
 // after a mouse click, drop focus so no focus ring lingers; keyboard focus is kept
 const dropMouseFocus = e => { if (e.detail > 0) e.currentTarget.blur() }
 
 function PhotoButton() {
+  const { t } = useLang()
   return (
-    <button type="button" className="theme-toggle photo-btn" onClick={() => window.dispatchEvent(new Event('cover:next'))} aria-label="Show another background photo" title="Another photo">
+    <button type="button" className="theme-toggle photo-btn" onClick={() => window.dispatchEvent(new Event('cover:next'))} aria-label={t("Show another background photo")} title={t("Another photo")}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="10" r="1.6" /><path d="m4 17 5-4.5 3.5 3 3-2.5L20 17" /></svg>
+    </button>
+  )
+}
+
+function LangToggle() {
+  const { lang, toggle } = useLang()
+  const zh = lang === 'zh'
+  return (
+    <button type="button" className="theme-toggle lang-toggle" onClick={toggle} lang={zh ? 'en' : 'zh-Hant-TW'} aria-label={zh ? 'Switch to English' : '切換成繁體中文'} title={zh ? 'English' : '繁體中文'}>
+      {zh ? 'EN' : '中'}
     </button>
   )
 }
 
 function ThemeToggle() {
   const [theme, toggle] = useTheme()
+  const { t } = useLang()
   const night = theme === 'night'
   return (
-    <button type="button" className="theme-toggle" onClick={toggle} aria-label={night ? 'Switch to the day theme' : 'Switch to the night theme'} title={night ? 'Day' : 'Night'}>
+    <button type="button" className="theme-toggle" onClick={toggle} aria-label={night ? t('Switch to the day theme') : t('Switch to the night theme')} title={night ? t('Day') : t('Night')}>
       {night ? (
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" /></svg>
       ) : (
@@ -34,6 +46,7 @@ export default function Header() {
   const button = useRef(null)
   const sheet = useRef(null)
   const { pathname } = useLocation()
+  const { t } = useLang()
 
   useEffect(() => setOpen(false), [pathname])
 
@@ -70,13 +83,14 @@ export default function Header() {
           Alejandro Cortés
         </Link>
         <nav aria-label="Primary" className="nav-desktop">
-          {nav.map(n => <NavLink key={n.to} to={n.to} end={n.end} className="nav-link" onClick={dropMouseFocus}>{n.label}</NavLink>)}
+          {nav.map(n => <NavLink key={n.to} to={n.to} end={n.end} className="nav-link" onClick={dropMouseFocus}>{t(n.label)}</NavLink>)}
         </nav>
+        <LangToggle />
         <PhotoButton />
         <ThemeToggle />
-        <a className="btn btn-outline btn-sm header-cta" href="#contact">Contact</a>
+        <a className="btn btn-outline btn-sm header-cta" href="#contact">{t("Contact")}</a>
         <button ref={button} type="button" className="menu-btn" aria-expanded={open} aria-controls="menu-sheet" onClick={() => setOpen(o => !o)}>
-          <span className="menu-icon" aria-hidden="true" />{open ? 'Close' : 'Menu'}
+          <span className="menu-icon" aria-hidden="true" />{open ? t('Close') : t('Menu')}
         </button>
       </div>
     </header>
@@ -85,13 +99,13 @@ export default function Header() {
           <ul>
             {nav.map((n, i) => (
               <li key={n.to}>
-                <NavLink to={n.to} end={n.end}><span className="menu-n">0{i + 1}</span>{n.label}</NavLink>
+                <NavLink to={n.to} end={n.end}><span className="menu-n">0{i + 1}</span>{t(n.label)}</NavLink>
               </li>
             ))}
           </ul>
         </nav>
         <div className="menu-foot">
-          <a className="btn btn-primary" href={`mailto:${person.email}`}>Email me</a>
+          <a className="btn btn-primary" href={`mailto:${person.email}`}>{t("Email me")}</a>
           <a href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           <a href={person.github} target="_blank" rel="noreferrer">GitHub</a>
         </div>

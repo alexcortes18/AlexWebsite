@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
-import { Img } from './ui.jsx'
+import { Img, useLang } from './ui.jsx'
 
 const LightboxContext = createContext(() => {})
 export const useLightbox = () => useContext(LightboxContext)
@@ -7,6 +7,7 @@ export const useLightbox = () => useContext(LightboxContext)
 // One shared <dialog> for every enlargeable image: open(items, index).
 export function LightboxProvider({ children }) {
   const dialog = useRef(null)
+  const { t } = useLang()
   const [view, setView] = useState({ items: [], index: 0 })
   const open = useCallback((items, index = 0) => setView({ items, index }), [])
 
@@ -24,7 +25,7 @@ export function LightboxProvider({ children }) {
       <dialog
         ref={dialog}
         className="lightbox"
-        aria-label={item ? item.title : 'Image'}
+        aria-label={item ? t(item.title) : t('Image')}
         onClose={() => setView({ items: [], index: 0 })}
         onClick={e => { if (e.target === dialog.current || e.target.classList.contains('lightbox-stage')) dialog.current.close() }}
         onKeyDown={e => {
@@ -36,18 +37,18 @@ export function LightboxProvider({ children }) {
         {item && (
           <>
             <div className="lightbox-stage">
-              <Img key={item.src} src={item.src} alt={item.alt || item.title} eager />
+              <Img key={item.src} src={item.src} alt={t(item.alt || item.title)} eager />
             </div>
             <div className="lightbox-bar">
               <p>
-                <strong>{item.title}</strong>
-                {item.caption && <span> · {item.caption}</span>}
+                <strong>{t(item.title)}</strong>
+                {item.caption && <span> · {t(item.caption)}</span>}
               </p>
               <div className="lightbox-controls">
                 {many && <span className="count">{view.index + 1} / {view.items.length}</span>}
-                {many && <button type="button" className="round round-dark" onClick={() => step(-1)} aria-label="Previous image">←</button>}
-                {many && <button type="button" className="round round-dark" onClick={() => step(1)} aria-label="Next image">→</button>}
-                <button type="button" className="round round-dark" onClick={() => dialog.current.close()} aria-label="Close" autoFocus>✕</button>
+                {many && <button type="button" className="round round-dark" onClick={() => step(-1)} aria-label={t("Previous image")}>←</button>}
+                {many && <button type="button" className="round round-dark" onClick={() => step(1)} aria-label={t("Next image")}>→</button>}
+                <button type="button" className="round round-dark" onClick={() => dialog.current.close()} aria-label={t("Close")} autoFocus>✕</button>
               </div>
             </div>
           </>

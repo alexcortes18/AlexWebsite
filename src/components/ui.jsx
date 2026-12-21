@@ -1,5 +1,6 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import sizes from '../data/imageSizes.js'
+import zh from '../data/zh.js'
 
 // Image with its real width/height so the page never jumps while it loads.
 export function Img({ src, alt = '', eager = false, ...rest }) {
@@ -9,7 +10,8 @@ export function Img({ src, alt = '', eager = false, ...rest }) {
 
 const chipKind = { 'In production': 'live', 'In use': 'live', Prototype: 'proto', 'Testing soon': 'soon', 'Review signal': 'soon' }
 export function Chip({ children }) {
-  return <span className={`chip chip-${chipKind[children] || 'soon'}`}>{children}</span>
+  const { t } = useLang()
+  return <span className={`chip chip-${chipKind[children] || 'soon'}`}>{t(children)}</span>
 }
 
 export function useMedia(query) {
@@ -44,4 +46,23 @@ export function ThemeProvider({ children }) {
     return next
   })
   return <ThemeContext.Provider value={[theme, toggle]}>{children}</ThemeContext.Provider>
+}
+
+// English / 繁體中文. Copy stays in English in the code; t() looks it up in src/data/zh.js
+// and falls back to English when a string has no translation.
+const LangContext = createContext({ lang: 'en', t: s => s, toggle: () => {} })
+export const useLang = () => useContext(LangContext)
+
+export function LangProvider({ children }) {
+  const [lang, setLang] = useState(() => {
+    try { return localStorage.getItem('lang') === 'zh' ? 'zh' : 'en' } catch { return 'en' }
+  })
+  useEffect(() => { document.documentElement.lang = lang === 'zh' ? 'zh-Hant-TW' : 'en' }, [lang])
+  const t = useCallback(s => (lang === 'zh' && typeof s === 'string' && zh[s]) || s, [lang])
+  const toggle = () => setLang(l => {
+    const next = l === 'zh' ? 'en' : 'zh'
+    try { localStorage.setItem('lang', next) } catch { /* keep for this visit only */ }
+    return next
+  })
+  return <LangContext.Provider value={{ lang, t, toggle }}>{children}</LangContext.Provider>
 }

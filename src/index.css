@@ -185,7 +185,7 @@ a.link-arrow[href^="#"]:hover span { transform: translate(0, 3px); }
 .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1.5px; background: var(--brown); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-2) var(--ease-out); }
 .nav-link:hover::after { transform: scaleX(.4); }
 .nav-link[aria-current="page"]::after { transform: scaleX(1); }
-.menu-btn { display: none; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px; font: 600 .9375rem/1 var(--font-sans); }
+.menu-btn { display: none; align-items: center; gap: 10px; white-space: nowrap; min-height: 44px; padding: 0 4px; font: 600 .9375rem/1 var(--font-sans); }
 .menu-icon { width: 18px; height: 8px; border-block: 1.5px solid var(--ink); }
 .menu-btn[aria-expanded="true"] .menu-icon { height: 0; border-bottom: 0; }
 .menu-sheet { position: fixed; z-index: 49; inset: var(--header-h) 0 0; background: var(--paper); overflow-y: auto; padding: var(--s4) var(--gutter) var(--s7); border-top: 1px solid var(--line); animation: sheet var(--dur-2) var(--ease-out); }
@@ -672,3 +672,9 @@ a.link-arrow[href^="#"]:hover span { transform: translate(0, 3px); }
   }
 }
 @media (prefers-reduced-motion: reduce) { .cover-img.is-on, .cover-credit { animation: none; } }
+
+/* language switch + Chinese name under the hero title */
+.lang-toggle { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; font-size: 0.86rem; font-weight: 600; letter-spacing: 0; }
+.display-cn { display: block; margin-top: 0.15em; font-family: "Noto Serif TC", "Songti TC", serif; font-size: 0.42em; letter-spacing: 0.12em; color: var(--brown); }
+:lang(zh-Hant-TW) body { word-break: normal; line-break: strict; }
+:root[lang="zh-Hant-TW"] p, :root[lang="zh-Hant-TW"] li { letter-spacing: 0.02em; }

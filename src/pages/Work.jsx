@@ -1,5 +1,5 @@
 import { assistantViews, cptChecks, earlier, pbiViews, projects, stats } from '../data/site.js'
-import { Chip, Img } from '../components/ui.jsx'
+import { Chip, Img, useLang } from '../components/ui.jsx'
 import Carousel from '../components/Carousel.jsx'
 import Cover from '../components/Cover.jsx'
 import { useLightbox } from '../components/Lightbox.jsx'
@@ -11,12 +11,13 @@ const cptScreens = [
 ]
 
 function Notes({ rows }) {
+  const { t } = useLang()
   return (
     <dl className="notes">
       {rows.map(([k, v]) => (
         <div key={k}>
-          <dt>{k}</dt>
-          <dd>{Array.isArray(v) ? <ul>{v.map(x => <li key={x}>{x}</li>)}</ul> : v}</dd>
+          <dt>{t(k)}</dt>
+          <dd>{Array.isArray(v) ? <ul>{v.map(x => <li key={x}>{t(x)}</li>)}</ul> : t(v)}</dd>
         </div>
       ))}
     </dl>
@@ -24,64 +25,68 @@ function Notes({ rows }) {
 }
 
 function Flow({ steps, label }) {
+  const { t } = useLang()
   return (
-    <ol className="flow" aria-label={label}>
-      {steps.map(([t, s], i) => (
-        <li key={t}><span className="flow-n">{i + 1}</span><b>{t}</b>{s && <span>{s}</span>}</li>
+    <ol className="flow" aria-label={t(label)}>
+      {steps.map(([head, sub], i) => (
+        <li key={head}><span className="flow-n">{i + 1}</span><b>{t(head)}</b>{sub && <span>{t(sub)}</span>}</li>
       ))}
     </ol>
   )
 }
 
 function CaseHead({ n, kicker, title, chips, summary }) {
+  const { t } = useLang()
   return (
     <header className="case-head">
-      <p className="kicker">{n} · {kicker}</p>
+      <p className="kicker">{n} · {t(kicker)}</p>
       <h2>{title}</h2>
       <div className="case-chips">{chips.map(c => <Chip key={c}>{c}</Chip>)}</div>
-      <p className="lede">{summary}</p>
+      <p className="lede">{t(summary)}</p>
     </header>
   )
 }
 
 function Shot({ src, title, caption, ratio }) {
   const open = useLightbox()
+  const { t } = useLang()
   return (
     <figure className="single-shot">
-      <button type="button" className="mat mat-button" style={ratio ? { aspectRatio: ratio } : undefined} onClick={() => open([{ src, title, caption }])} aria-label={`Enlarge: ${title}`}>
-        <span className="mat-fit"><Img className="shot" src={src} alt={title} /></span>
-        <span className="zoom-hint" aria-hidden="true">Enlarge</span>
+      <button type="button" className="mat mat-button" style={ratio ? { aspectRatio: ratio } : undefined} onClick={() => open([{ src, title, caption }])} aria-label={`${t('Enlarge')}: ${t(title)}`}>
+        <span className="mat-fit"><Img className="shot" src={src} alt={t(title)} /></span>
+        <span className="zoom-hint" aria-hidden="true">{t('Enlarge')}</span>
       </button>
-      <figcaption><strong>{title}.</strong> {caption}</figcaption>
+      <figcaption><strong>{t(title)}.</strong> {t(caption)}</figcaption>
     </figure>
   )
 }
 
 export default function Work() {
+  const { t } = useLang()
   return (
     <>
       <Cover>
       <section className="container page-head" aria-labelledby="work-title">
-        <p className="kicker">Selected work · 2025 to today</p>
-        <h1 id="work-title">Analytics, models and assistants for healthcare teams</h1>
-        <p className="lede">Most of this work comes from my current role at a US healthcare company. Each project shows its real stage: in use, in production, being finalized or prototype. Names and values in every screenshot are fictional; the report designs are the originals.</p>
+        <p className="kicker">{t("Selected work · 2025 to today")}</p>
+        <h1 id="work-title">{t("Analytics, models and assistants for healthcare teams")}</h1>
+        <p className="lede">{t("Most of this work comes from my current role at a US healthcare company. Each project shows its real stage: in use, in production, being finalized or prototype. Names and values in every screenshot are fictional; the report designs are the originals.")}</p>
       </section>
       </Cover>
 
-      <section className="container" aria-label="In numbers">
+      <section className="container" aria-label={t("In numbers")}>
         <dl className="stats">
-          {stats.map(([n, t]) => <div key={n}><dt>{t}</dt><dd>{n}</dd></div>)}
+          {stats.map(([n, label]) => <div key={n}><dt>{t(label)}</dt><dd>{n}</dd></div>)}
         </dl>
       </section>
 
-      <nav className="container project-index" aria-label="Projects on this page">
+      <nav className="container project-index" aria-label={t("Projects on this page")}>
         <ol>
           {projects.map((p, i) => (
             <li key={p.id}>
               <a href={`#${p.id}`}>
                 <span className="index-thumb mat"><Img className="shot" src={p.thumb} alt="" /></span>
                 <span className="index-n">0{i + 1}</span>
-                <span className="index-title">{p.title}</span>
+                <span className="index-title">{t(p.title)}</span>
                 <Chip>{p.chip}</Chip>
               </a>
             </li>
@@ -91,12 +96,12 @@ export default function Work() {
 
       {/* 01 CPT */}
       <article id="cpt" className="container case" aria-labelledby="cpt-title">
-        <CaseHead n="01" kicker="Machine learning" title={<span id="cpt-title">CPT code prediction</span>} chips={['In production', 'Testing soon']}
+        <CaseHead n="01" kicker="Machine learning" title={<span id="cpt-title">{t("CPT code prediction")}</span>} chips={['In production', 'Testing soon']}
           summary="Suggests CPT codes from the visit note when the clinician asks. The current model runs in production; the next version checks the note against the AMA rules instead of imitating past billing." />
 
         <div className="case-part">
           <div className="case-notes">
-            <h3>Current model <Chip>In production</Chip></h3>
+            <h3>{t('Current model')} <Chip>In production</Chip></h3>
             <Notes rows={[
               ['Problem', 'Every visit note needs CPT codes: a visit level, plus procedures such as a chest ultrasound. Most of the evidence is already in the note.'],
               ['Approach', [
@@ -111,16 +116,16 @@ export default function Work() {
           <div className="case-media">
             <div className="result">
               <p className="result-n">93.7%</p>
-              <p>of the codes it suggested matched the billed codes, on 12,676 held-out notes.</p>
+              <p>{t("of the codes it suggested matched the billed codes, on 12,676 held-out notes.")}</p>
             </div>
             <Flow label="How the current model works" steps={[
               ['Past notes and billed codes'], ['TF-IDF features'], ['One classifier per code'], ['Billing rules'], ['The clinician decides'],
             ]} />
             <aside className="callout">
-              <p className="callout-title">Where it falls short</p>
+              <p className="callout-title">{t("Where it falls short")}</p>
               <ul>
-                <li>Only 12 of 37 codes clear the precision bar. Some codes have too few examples to train on.</li>
-                <li>A default level like 99309 is often billed even when the note supports another level, so the model learns that habit.</li>
+                <li>{t("Only 12 of 37 codes clear the precision bar. Some codes have too few examples to train on.")}</li>
+                <li>{t("A default level like 99309 is often billed even when the note supports another level, so the model learns that habit.")}</li>
               </ul>
             </aside>
           </div>
@@ -149,7 +154,7 @@ export default function Work() {
 
       {/* 02 Assistant */}
       <article id="assistant" className="container case" aria-labelledby="assistant-title">
-        <CaseHead n="02" kicker="LLM tools" title={<span id="assistant-title">Clinical assistant: RAG and data agent</span>} chips={['Prototype']}
+        <CaseHead n="02" kicker="LLM tools" title={<span id="assistant-title">{t("Clinical assistant: RAG and data agent")}</span>} chips={['Prototype']}
           summary="One chat for two kinds of questions: counting goes to SQL, reading goes to the notes." />
         <div className="case-part">
           <div className="case-notes">
@@ -165,12 +170,12 @@ export default function Work() {
             ]} />
           </div>
           <div className="case-media">
-            <figure className="diagram" aria-label="How a question is routed">
-              <div className="dg-top"><span className="dg-node">Question</span><span className="dg-arrow" aria-hidden="true">→</span><span className="dg-node dg-strong">Router</span></div>
+            <figure className="diagram" aria-label={t("How a question is routed")}>
+              <div className="dg-top"><span className="dg-node">{t("Question")}</span><span className="dg-arrow" aria-hidden="true">→</span><span className="dg-node dg-strong">{t("Router")}</span></div>
               <div className="dg-branches">
-                <div className="dg-branch"><b>Data agent</b><span>One read-only SELECT on a curated view, checked before it runs</span><em>Table, chart and the SQL</em></div>
-                <div className="dg-branch"><b>Note agent · RAG</b><span>436,569 chunks from 50,000 completed notes</span><em>Answer with cited passages</em></div>
-                <div className="dg-branch dg-muted"><b>Out of scope</b><span>Explains what the app can answer</span><em>No guess</em></div>
+                <div className="dg-branch"><b>{t("Data agent")}</b><span>{t("One read-only SELECT on a curated view, checked before it runs")}</span><em>{t("Table, chart and the SQL")}</em></div>
+                <div className="dg-branch"><b>{t("Note agent · RAG")}</b><span>{t("436,569 chunks from 50,000 completed notes")}</span><em>{t("Answer with cited passages")}</em></div>
+                <div className="dg-branch dg-muted"><b>{t("Out of scope")}</b><span>{t("Explains what the app can answer")}</span><em>{t("No guess")}</em></div>
               </div>
             </figure>
             <Carousel items={assistantViews} label="Clinical assistant screens" ratio="16 / 9.5" />
@@ -180,7 +185,7 @@ export default function Work() {
 
       {/* 03 Power BI */}
       <article id="power-bi" className="container case" aria-labelledby="pbi-title">
-        <CaseHead n="03" kicker="Analytics" title={<span id="pbi-title">Power BI reporting</span>} chips={['In use']}
+        <CaseHead n="03" kicker="Analytics" title={<span id="pbi-title">{t("Power BI reporting")}</span>} chips={['In use']}
           summary="About 20 reports that give billing, audit, QA and management teams one place to explore 550K+ clinical encounters." />
         <div className="case-part case-part-wide">
           <div className="case-notes">
@@ -203,7 +208,7 @@ export default function Work() {
 
       {/* 04 Automation */}
       <article id="automation" className="container case" aria-labelledby="auto-title">
-        <CaseHead n="04" kicker="Automation" title={<span id="auto-title">Report automation</span>} chips={['In use']}
+        <CaseHead n="04" kicker="Automation" title={<span id="auto-title">{t("Report automation")}</span>} chips={['In use']}
           summary="Recurring reports that build, format and send themselves." />
         <div className="case-part">
           <div className="case-notes">
@@ -225,7 +230,7 @@ export default function Work() {
 
       {/* 05 Voice */}
       <article id="voice" className="container case" aria-labelledby="voice-title">
-        <CaseHead n="05" kicker="Voice" title={<span id="voice-title">Voice assistant</span>} chips={['Prototype']}
+        <CaseHead n="05" kicker="Voice" title={<span id="voice-title">{t("Voice assistant")}</span>} chips={['Prototype']}
           summary="A voice call inside the clinical note page." />
         <div className="case-part">
           <div className="case-notes">
@@ -248,22 +253,22 @@ export default function Work() {
                   <source src="/work/voice/demo.mp4" type="video/mp4" />
                 </video>
               </div>
-              <figcaption><strong>Demo with sound.</strong> A medication question, then an allergy follow-up. Answers link to timestamps in the transcript.</figcaption>
+              <figcaption><strong>{t('Demo with sound.')}</strong> {t('A medication question, then an allergy follow-up. Answers link to timestamps in the transcript.')}</figcaption>
             </figure>
           </div>
         </div>
       </article>
 
       <section className="container earlier" aria-labelledby="earlier-title">
-        <p className="kicker">Before healthcare</p>
-        <h2 id="earlier-title">Earlier work</h2>
+        <p className="kicker">{t("Before healthcare")}</p>
+        <h2 id="earlier-title">{t("Earlier work")}</h2>
         <ul>
           {earlier.map(([title, where, text, link]) => (
             <li key={title}>
-              <p className="earlier-where">{where}</p>
+              <p className="earlier-where">{t(where)}</p>
               <div>
-                <h3>{title}</h3>
-                <p>{text}{link && <> <a href={link[0]} target="_blank" rel="noreferrer">{link[1]}</a></>}</p>
+                <h3>{t(title)}</h3>
+                <p>{t(text)}{link && <> <a href={link[0]} target="_blank" rel="noreferrer">{t(link[1])}</a></>}</p>
               </div>
             </li>
           ))}

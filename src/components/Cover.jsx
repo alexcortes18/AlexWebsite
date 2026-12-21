@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { covers } from '../data/site.js'
-import { useTheme } from './ui.jsx'
+import { useLang, useTheme } from './ui.jsx'
 
 // A faded photo behind the top of a page. Each page visit starts on the next photo,
 // it rotates every 15 s (crossfade), and drifts and fades as you scroll away.
@@ -10,6 +10,7 @@ let visit = Math.floor(Math.random() * 1000)
 
 export default function Cover({ children, side = 'left' }) {
   const [theme] = useTheme()
+  const { t } = useLang()
   const list = covers[theme]
   const [start] = useState(() => visit++)
   const [step, setStep] = useState({ cur: 0, prev: null })
@@ -78,7 +79,7 @@ export default function Cover({ children, side = 'left' }) {
       </div>
       <div className="cover-content">{children}</div>
       <Link to="/photography" className="cover-credit" key={`${theme}-${cur}`}>
-        <span aria-hidden="true">◐</span> {list[cur].title}
+        <span aria-hidden="true">◐</span> {t(list[cur].title)}
       </Link>
     </div>
   )

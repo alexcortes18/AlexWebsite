@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { person } from '../data/site.js'
+import { useLang } from './ui.jsx'
 
 const clock = (date, timeZone) => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone }).format(date)
 
 export default function Footer() {
   const [now, setNow] = useState(() => new Date())
+  const { t } = useLang()
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 20000)
     return () => clearInterval(t)
@@ -15,27 +17,27 @@ export default function Footer() {
       <section className="contact-band" aria-labelledby="contact-title">
         <div className="container contact-grid">
           <div>
-            <p className="kicker">Contact</p>
-            <h2 id="contact-title" className="h1">Let’s talk.</h2>
-            <p className="lede">I’m looking for data and AI roles, especially in Taiwan, where I hold a work permit. Email is the fastest way to reach me.</p>
+            <p className="kicker">{t("Contact")}</p>
+            <h2 id="contact-title" className="h1">{t("Let’s talk.")}</h2>
+            <p className="lede">{t("I’m looking for data and AI roles, especially in Taiwan, where I hold a work permit. Email is the fastest way to reach me.")}</p>
           </div>
           <div className="contact-side">
             <a className="btn btn-primary btn-lg" href={`mailto:${person.email}`}>{person.email}</a>
-            <a className="btn btn-outline" href={person.cv} download>Download CV (PDF)</a>
-            <dl className="clocks" aria-label="Local time">
-              <div><dt>San Pedro Sula</dt><dd><time>{clock(now, 'America/Tegucigalpa')}</time></dd></div>
-              <div><dt>Taipei</dt><dd><time>{clock(now, 'Asia/Taipei')}</time></dd></div>
+            <a className="btn btn-outline" href={person.cv} download>{t("Download CV (PDF)")}</a>
+            <dl className="clocks" aria-label={t("Local time")}>
+              <div><dt>{t("San Pedro Sula")}</dt><dd><time>{clock(now, 'America/Tegucigalpa')}</time></dd></div>
+              <div><dt>{t("Taipei")}</dt><dd><time>{clock(now, 'Asia/Taipei')}</time></dd></div>
             </dl>
           </div>
         </div>
       </section>
       <div className="container footer-row">
-        <p>© {now.getFullYear()} Alejandro Cortés · Names and values in every work screenshot are fictional.</p>
+        <p>© {now.getFullYear()} Alejandro Cortés · {t('Names and values in every work screenshot are fictional.')}</p>
         <ul>
           <li><a href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
           <li><a href={person.github} target="_blank" rel="noreferrer">GitHub</a></li>
-          <li><a href={`mailto:${person.email}`}>Email</a></li>
-          <li><a href={person.cv} download>CV</a></li>
+          <li><a href={`mailto:${person.email}`}>{t("Email")}</a></li>
+          <li><a href={person.cv} download>{t("CV")}</a></li>
         </ul>
       </div>
     </footer>
