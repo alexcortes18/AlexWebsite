@@ -1,59 +1,46 @@
 import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import RoadTrip from './RoadTrip.jsx'
+import Header from './components/Header.jsx'
+import Footer from './components/Footer.jsx'
+import { LightboxProvider } from './components/Lightbox.jsx'
+import Journey from './pages/Journey.jsx'
+import Work from './pages/Work.jsx'
+import About from './pages/About.jsx'
+import Photography from './pages/Photography.jsx'
+import { titles } from './data/site.js'
 
-function Frame({ name, caption, eager = false, className = '' }) {
-  return <figure className={className}><img src={`/frames/${name}.webp`} alt={caption} loading={eager ? 'eager' : 'lazy'} /><figcaption>{caption}</figcaption></figure>
-}
+function useRouteEffects() {
+  const { pathname, hash } = useLocation()
 
-function Home() {
-  return <>
-    <section className="departure">
-      <div className="departure-copy">
-        <p className="eyebrow">HONDURAS ↔ TAIWAN</p>
-        <h1>Alex<br />Cortés<span>.</span></h1>
-        <p>Engineer from Honduras. Taiwan became home, and somewhere along the way I picked up a camera, a 125 cc scooter, and a taste for working with data.</p>
-        <div className="departure-actions">
-          <a href="#ride">Start the ride ↓</a>
-          <label className="pick-stop">Pick a stop
-            <select defaultValue="" onChange={event => document.getElementById(event.target.value)?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
-              <option value="" disabled>Choose a place…</option>
-              <option value="honduras-start">Honduras · Choluteca</option>
-              <option value="hsinchu-masters">Hsinchu · start the master’s</option>
-              <option value="taipei-ibm">Taipei · IBM</option>
-              <option value="hsinchu-finish">Hsinchu · finish the master’s</option>
-              <option value="honduras-work">Honduras · MoxieLink</option>
-            </select>
-          </label>
-        </div>
-      </div>
-      <div className="departure-collage" aria-label="A few moments from Honduras and Taiwan">
-        <span className="collage-mark" aria-hidden="true">✷</span>
-        <Frame name="dongmen" caption="Taipei after dark" eager className="departure-photo" />
-        <Frame name="helmet-ride" caption="On two wheels" eager className="scooter-photo" />
-        <Frame name="dorm_view" caption="Hsinchu" eager className="collage-extra collage-campus" />
-        <Frame name="falls" caption="Honduras" eager className="collage-extra collage-home" />
-        <Frame name="ig-coast" caption="Taiwan’s coast" eager className="collage-extra collage-coast" />
-      </div>
-    </section>
-    <RoadTrip />
-  </>
+  useEffect(() => {
+    const [title, description] = titles[pathname] || titles['/']
+    document.title = title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+  }, [pathname])
+
+  useEffect(() => {
+    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)))
+    if (target) target.scrollIntoView({ block: 'start' })
+    else window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, hash])
 }
 
 export default function App() {
-  const { pathname, hash } = useLocation()
-  useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
-    else window.scrollTo(0, 0)
-  }, [pathname, hash])
-
-  return <>
-    <a href="#content" className="skip">Skip to content</a>
-    <main id="content">
-      <Routes>
-        <Route index element={<Home />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </main>
-  </>
+  useRouteEffects()
+  return (
+    <LightboxProvider>
+      <a className="skip" href="#main">Skip to content</a>
+      <Header />
+      <main id="main" tabIndex={-1}>
+        <Routes>
+          <Route index element={<Journey />} />
+          <Route path="work" element={<Work />} />
+          <Route path="about" element={<About />} />
+          <Route path="photography" element={<Photography />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+      <Footer />
+    </LightboxProvider>
+  )
 }

@@ -1,0 +1,84 @@
+import { useSearchParams } from 'react-router-dom'
+import { photos, series } from '../data/site.js'
+import { Img, useMedia } from '../components/ui.jsx'
+import sizes from '../data/imageSizes.js'
+import { useLightbox } from '../components/Lightbox.jsx'
+
+const PLACES = ['All', 'Taiwan', 'New York', 'Honduras', 'Spain']
+const asItems = list => list.map(p => ({ src: p.src, title: p.title, caption: p.place || '' }))
+
+export default function Photography() {
+  const [params, setParams] = useSearchParams()
+  const place = PLACES.includes(params.get('place')) ? params.get('place') : 'All'
+  const shown = place === 'All' ? photos : photos.filter(p => p.place === place)
+  const open = useLightbox()
+  const items = asItems(shown)
+  const wide = useMedia('(min-width: 1120px)')
+  const mid = useMedia('(min-width: 560px)')
+  const n = wide ? 3 : mid ? 2 : 1
+  // Fill the shortest column next, so reading order (favourites first) runs across the top rows.
+  const columns = Array.from({ length: n }, () => ({ h: 0, list: [] }))
+  shown.forEach((p, i) => {
+    const [w, h] = sizes[p.src] || [4, 3]
+    const col = columns.reduce((a, b) => (b.h < a.h ? b : a))
+    col.list.push({ p, i })
+    col.h += h / w + 0.1
+  })
+
+  return (
+    <>
+      <section className="container page-head" aria-labelledby="photo-title">
+        <p className="kicker">Photography</p>
+        <h1 id="photo-title">Photographs from Taiwan, New York and home</h1>
+        <p className="lede">Night markets, mountain railways and a lot of coastline in Taiwan, mostly reached by scooter. A spring visit to New York, and a few frames from Honduras and Spain. My favorites come first.</p>
+      </section>
+
+      {series.map(s => {
+        const list = asItems(s.items)
+        return (
+          <section key={s.id} className="series" aria-labelledby={`series-${s.id}`}>
+            <div className="container series-head">
+              <h2 id={`series-${s.id}`} className="h3">{s.title}</h2>
+              <p>{s.note}</p>
+            </div>
+            <ul className="container-wide series-row">
+              {list.map((c, i) => (
+                <li key={c.src}>
+                  <button type="button" onClick={() => open(list, i)} aria-label={`Enlarge: ${c.title}`}>
+                    <Img src={c.src} alt={c.title} />
+                  </button>
+                  <span>{c.title}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      })}
+
+      <section className="container gallery" aria-labelledby="all-title">
+        <h2 id="all-title" className="h3 gallery-title">Everything</h2>
+        <div className="filters" role="group" aria-label="Filter by place">
+          {PLACES.map(p => (
+            <button key={p} type="button" aria-pressed={place === p} onClick={() => setParams(p === 'All' ? {} : { place: p }, { replace: true, preventScrollReset: true })}>
+              {p}<span className="filter-count">{p === 'All' ? photos.length : photos.filter(x => x.place === p).length}</span>
+            </button>
+          ))}
+        </div>
+        <div className="masonry" style={{ '--cols': n }}>
+          {columns.map((col, c) => (
+            <ul key={c}>
+              {col.list.map(({ p, i }) => (
+                <li key={p.src}>
+                  <button type="button" onClick={() => open(items, i)} aria-label={`Enlarge: ${p.title}`}>
+                    <Img src={p.src} alt={p.title} />
+                  </button>
+                  <p className="photo-cap">{p.title}{p.place && <span>{p.place}</span>}</p>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </section>
+    </>
+  )
+}
