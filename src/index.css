@@ -10,6 +10,8 @@
   --brown: #94602A; --brown-hover: #744A1E; --tan: #E2C48F;
   --tone-hn: #B4552F; --tone-hsc: #6C7840; --tone-tpe: #3E5873;
   --land: var(--paper); --print: #fff;
+  /* cover veil: how much paper covers the photo (text side -> far side) */
+  --veil-top: 66%; --veil-0: 90%; --veil-1: 80%; --veil-2: 44%; --veil-3: 22%;
   --tone: var(--brown);
 
   --font-serif: "Source Serif 4", Georgia, "Songti TC", serif;
@@ -47,6 +49,7 @@
   --brown: #D9A05B; --brown-hover: #E8B676; --tan: #6E5A40;
   --tone-hn: #E08A5F; --tone-hsc: #A3B57F; --tone-tpe: #8DAED0;
   --land: #282C30; --print: #F4F1EA;
+  --veil-top: 82%; --veil-0: 97%; --veil-1: 92%; --veil-2: 62%; --veil-3: 40%;
   --shadow-frame: 0 1px 2px rgb(0 0 0 / .3), 0 10px 28px -10px rgb(0 0 0 / .6);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / .3), 0 20px 44px -14px rgb(0 0 0 / .7);
 }
@@ -641,14 +644,14 @@ a.link-arrow[href^="#"]:hover span { transform: translate(0, 3px); }
 .cover-veil {
   position: absolute; inset: 0;
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--paper) 82%, transparent) 0, transparent 150px),
-    linear-gradient(90deg, color-mix(in srgb, var(--paper) 97%, transparent) 0%, color-mix(in srgb, var(--paper) 92%, transparent) 42%, color-mix(in srgb, var(--paper) 62%, transparent) 72%, color-mix(in srgb, var(--paper) 40%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--paper) var(--veil-top), transparent) 0, transparent 150px),
+    linear-gradient(90deg, color-mix(in srgb, var(--paper) var(--veil-0), transparent) 0%, color-mix(in srgb, var(--paper) var(--veil-1), transparent) 42%, color-mix(in srgb, var(--paper) var(--veil-2), transparent) 72%, color-mix(in srgb, var(--paper) var(--veil-3), transparent) 100%),
     linear-gradient(180deg, transparent 58%, var(--paper) 100%);
 }
 .cover.text-right .cover-veil {
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--paper) 82%, transparent) 0, transparent 150px),
-    linear-gradient(270deg, color-mix(in srgb, var(--paper) 97%, transparent) 0%, color-mix(in srgb, var(--paper) 93%, transparent) 50%, color-mix(in srgb, var(--paper) 66%, transparent) 80%, color-mix(in srgb, var(--paper) 50%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--paper) var(--veil-top), transparent) 0, transparent 150px),
+    linear-gradient(270deg, color-mix(in srgb, var(--paper) var(--veil-0), transparent) 0%, color-mix(in srgb, var(--paper) var(--veil-1), transparent) 50%, color-mix(in srgb, var(--paper) var(--veil-2), transparent) 80%, color-mix(in srgb, var(--paper) var(--veil-3), transparent) 100%),
     linear-gradient(180deg, transparent 58%, var(--paper) 100%);
 }
 .cover-content { position: relative; }
@@ -665,7 +668,7 @@ a.link-arrow[href^="#"]:hover span { transform: translate(0, 3px); }
 @media (max-width: 859px) {
   .cover-veil {
     background:
-      linear-gradient(180deg, color-mix(in srgb, var(--paper) 55%, transparent) 0%, color-mix(in srgb, var(--paper) 86%, transparent) 30%, color-mix(in srgb, var(--paper) 90%, transparent) 75%, var(--paper) 100%);
+      linear-gradient(180deg, color-mix(in srgb, var(--paper) calc(var(--veil-2) + 4%), transparent) 0%, color-mix(in srgb, var(--paper) var(--veil-1), transparent) 30%, color-mix(in srgb, var(--paper) var(--veil-0), transparent) 75%, var(--paper) 100%);
   }
 }
 @media (prefers-reduced-motion: reduce) { .cover-img.is-on, .cover-credit { animation: none; } }
