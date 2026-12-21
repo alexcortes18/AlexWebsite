@@ -11,7 +11,7 @@
   --tone-hn: #B4552F; --tone-hsc: #6C7840; --tone-tpe: #3E5873;
   --land: var(--paper); --print: #fff;
   /* cover veil: how much paper covers the photo (text side -> far side) */
-  --veil-top: 66%; --veil-0: 90%; --veil-1: 80%; --veil-2: 44%; --veil-3: 22%;
+  --veil-top: 56%; --veil-0: 84%; --veil-1: 68%; --veil-2: 30%; --veil-3: 8%;
   --tone: var(--brown);
 
   --font-serif: "Source Serif 4", Georgia, "Songti TC", serif;
