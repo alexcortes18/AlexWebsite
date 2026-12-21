@@ -182,11 +182,14 @@ export const earlier = [
 ]
 
 // ---------------- About ----------------
-export const principles = [
-  ['Check what the number means', 'Billing labels carry habits, so the next version of my CPT model checks the note against the AMA rules instead of copying past billing.'],
-  ['Keep a person in charge', 'The CPT tools suggest; the clinician decides. The instability report flags encounters for review; it never diagnoses.'],
-  ['Show the evidence', 'Answers cite their passages, the SQL is one click away, and CPT suggestions show what raised their score.'],
-  ['Label the stage honestly', 'Prototypes stay labeled as prototypes until they are tested in production.'],
+// Toolkit on the About page: [area, tools]
+export const toolkit = [
+  ['Data', ['SQL', 'PostgreSQL', 'Data modeling', 'AWS Glue', 'Redshift']],
+  ['Analytics', ['Power BI', 'DAX', 'Forecasting']],
+  ['Machine learning', ['Python', 'scikit-learn', 'Isolation Forest', 'TimesFM', 'CNNs']],
+  ['LLM apps', ['RAG', 'SQL agents', 'LangChain', 'Chroma', 'OpenAI Realtime', 'Streamlit']],
+  ['Automation', ['Power Automate', 'Office Scripts']],
+  ['Engineering', ['PLC', 'HMI', 'Power monitoring']],
 ]
 
 // ---------------- Photography ----------------

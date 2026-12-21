@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { principles } from '../data/site.js'
+import { toolkit } from '../data/site.js'
 import { Img, useLang } from '../components/ui.jsx'
 import { useLightbox } from '../components/Lightbox.jsx'
 import Cover from '../components/Cover.jsx'
@@ -93,14 +93,17 @@ export default function About() {
         <Mosaic items={taiwan} label="Study and life in Taiwan" />
       </section>
 
-      <section className="container principles" aria-labelledby="how-title">
-        <p className="kicker">{t("How I work")}</p>
-        <h2 id="how-title">{t("Four habits I bring to every project")}</h2>
-        <ol>
-          {principles.map(([head, d], i) => (
-            <li key={head}><span className="principle-n">0{i + 1}</span><h3>{t(head)}</h3><p>{t(d)}</p></li>
+      <section className="container toolkit" aria-labelledby="tools-title">
+        <p className="kicker">{t("Toolkit")}</p>
+        <h2 id="tools-title">{t("What I work with")}</h2>
+        <dl>
+          {toolkit.map(([area, tools]) => (
+            <div key={area}>
+              <dt>{t(area)}</dt>
+              <dd><ul>{tools.map(x => <li key={x}>{t(x)}</li>)}</ul></dd>
+            </div>
           ))}
-        </ol>
+        </dl>
       </section>
 
       <section className="container photo-teaser" aria-labelledby="photo-title">
