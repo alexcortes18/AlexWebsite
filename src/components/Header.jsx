@@ -1,6 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { nav, person } from '../data/site.js'
+import { useTheme } from './ui.jsx'
+
+function ThemeToggle() {
+  const [theme, toggle] = useTheme()
+  const night = theme === 'night'
+  return (
+    <button type="button" className="theme-toggle" onClick={toggle} aria-label={night ? 'Switch to the day theme' : 'Switch to the night theme'} title={night ? 'Day' : 'Night'}>
+      {night ? (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" /></svg>
+      ) : (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" /></svg>
+      )}
+    </button>
+  )
+}
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -46,6 +61,7 @@ export default function Header() {
         <nav aria-label="Primary" className="nav-desktop">
           {nav.map(n => <NavLink key={n.to} to={n.to} end={n.end} className="nav-link">{n.label}</NavLink>)}
         </nav>
+        <ThemeToggle />
         <a className="btn btn-outline btn-sm header-cta" href="#contact">Contact</a>
         <button ref={button} type="button" className="menu-btn" aria-expanded={open} aria-controls="menu-sheet" onClick={() => setOpen(o => !o)}>
           <span className="menu-icon" aria-hidden="true" />{open ? 'Close' : 'Menu'}

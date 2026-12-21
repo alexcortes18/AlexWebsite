@@ -1,6 +1,7 @@
 import { assistantViews, cptChecks, earlier, pbiViews, projects, stats } from '../data/site.js'
 import { Chip, Img } from '../components/ui.jsx'
 import Carousel from '../components/Carousel.jsx'
+import Cover from '../components/Cover.jsx'
 import { useLightbox } from '../components/Lightbox.jsx'
 
 const cptScreens = [
@@ -59,11 +60,13 @@ function Shot({ src, title, caption, ratio }) {
 export default function Work() {
   return (
     <>
+      <Cover>
       <section className="container page-head" aria-labelledby="work-title">
         <p className="kicker">Selected work · 2025 to today</p>
         <h1 id="work-title">Analytics, models and assistants for healthcare teams</h1>
         <p className="lede">Most of this work comes from my current role at a US healthcare company. Each project shows its real stage: in use, in production, being finalized or prototype. Names and values in every screenshot are fictional; the report designs are the originals.</p>
       </section>
+      </Cover>
 
       <section className="container" aria-label="In numbers">
         <dl className="stats">

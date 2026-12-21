@@ -8,6 +8,7 @@ import Work from './pages/Work.jsx'
 import About from './pages/About.jsx'
 import Photography from './pages/Photography.jsx'
 import { titles } from './data/site.js'
+import { ThemeProvider } from './components/ui.jsx'
 
 function useRouteEffects() {
   const { pathname, hash } = useLocation()
@@ -28,6 +29,7 @@ function useRouteEffects() {
 export default function App() {
   useRouteEffects()
   return (
+    <ThemeProvider>
     <LightboxProvider>
       <a className="skip" href="#main">Skip to content</a>
       <Header />
@@ -42,5 +44,6 @@ export default function App() {
       </main>
       <Footer />
     </LightboxProvider>
+    </ThemeProvider>
   )
 }

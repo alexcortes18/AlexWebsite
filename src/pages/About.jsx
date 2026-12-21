@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { principles } from '../data/site.js'
 import { Img } from '../components/ui.jsx'
 import { useLightbox } from '../components/Lightbox.jsx'
+import Cover from '../components/Cover.jsx'
 
 const honduras = [
   { src: '/about/alexhigh.webp', title: 'On a production floor', caption: 'Honduras', cls: 'tall' },
@@ -38,6 +39,7 @@ function Mosaic({ items, label }) {
 export default function About() {
   return (
     <>
+      <Cover>
       <section className="container about-hero" aria-labelledby="about-title">
         <figure className="about-portrait">
           <Img src="/about/portrait.webp" alt="Portrait of Alejandro Cortés" eager fetchpriority="high" />
@@ -54,6 +56,7 @@ export default function About() {
           </dl>
         </div>
       </section>
+      </Cover>
 
       <section className="container split" aria-labelledby="hn-title">
         <div className="split-text">

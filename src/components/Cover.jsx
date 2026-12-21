@@ -1,0 +1,75 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { covers } from '../data/site.js'
+import { useTheme } from './ui.jsx'
+
+// A faded photo behind the top of a page. Each page visit starts on the next photo,
+// it rotates every 8 s (crossfade), and drifts and fades as you scroll away.
+const ROTATE_MS = 8000
+let visit = Math.floor(Math.random() * 1000)
+
+export default function Cover({ children }) {
+  const [theme] = useTheme()
+  const list = covers[theme]
+  const [start] = useState(() => visit++)
+  const [step, setStep] = useState({ cur: 0, prev: null })
+  const media = useRef(null)
+  const box = useRef(null)
+  const n = list.length
+  const cur = (start + step.cur) % n
+  const prev = step.prev === null ? null : (start + step.prev) % n
+
+  useEffect(() => setStep({ cur: 0, prev: null }), [theme])
+
+  // rotate, but not for reduced motion or while the tab is hidden
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => {
+      if (!document.hidden) setStep(s => ({ cur: s.cur + 1, prev: s.cur }))
+    }, ROTATE_MS)
+    return () => clearInterval(t)
+  }, [theme])
+
+  // warm the next photo so the crossfade never shows a half-loaded image
+  useEffect(() => { new Image().src = list[(cur + 1) % n].src }, [cur, list, n])
+
+  // parallax and fade on scroll
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    const on = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const h = box.current?.offsetHeight || 1
+        const y = Math.min(window.scrollY, h)
+        if (media.current) {
+          media.current.style.transform = `translate3d(0, ${(y * 0.3).toFixed(1)}px, 0)`
+          media.current.style.opacity = (1 - (y / h) * 0.7).toFixed(3)
+        }
+      })
+    }
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => { window.removeEventListener('scroll', on); cancelAnimationFrame(raf) }
+  }, [])
+
+  // keep each layer's key tied to its step so the outgoing photo is never remounted
+  const shown = [step.prev !== null && { i: prev, k: step.prev }, { i: cur, k: step.cur }].filter(Boolean)
+  return (
+    <div className="cover" ref={box}>
+      <div className="cover-media" aria-hidden="true">
+        <div className="cover-track" ref={media}>
+          {shown.map(({ i, k }) => (
+            <img key={`${theme}-${k}`} className={`cover-img${k === step.cur ? ' is-on' : ''}${k === 0 ? ' is-first' : ''}${list[i].tone ? ` tone-${list[i].tone}` : ''}`}
+              src={list[i].src} alt="" style={{ objectPosition: list[i].pos }} decoding="async" />
+          ))}
+        </div>
+        <div className="cover-veil" />
+      </div>
+      <div className="cover-content">{children}</div>
+      <Link to="/photography" className="cover-credit" key={`${theme}-${cur}`}>
+        <span aria-hidden="true">◐</span> {list[cur].title}
+      </Link>
+    </div>
+  )
+}

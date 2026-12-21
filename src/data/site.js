@@ -23,6 +23,35 @@ export const titles = {
   '/photography': ['Photography · Alejandro Cortés', 'Photographs from four years in Taiwan, and a few from Honduras and Spain.'],
 }
 
+// ---------------- Covers ----------------
+// Faded photo behind the top of every page. Day covers sit under the cream veil, night covers under the dark one.
+// pos = object-position; tone 'sepia' warms a night photo for the day theme.
+export const covers = {
+  day: [
+    { src: '/frames/fav/ny-manhattan-bridge.webp', title: 'Manhattan Bridge, New York', pos: '50% 35%' },
+    { src: '/frames/dongmen.webp', title: 'Dongmen Market, Taipei', pos: '50% 40%', tone: 'sepia' },
+    { src: '/frames/fav/alishan-train.webp', title: 'Alishan Forest Railway, Taiwan', pos: '30% 50%' },
+    { src: '/frames/fav/ny-brooklyn-bridge.webp', title: 'Brooklyn Bridge, New York', pos: '50% 55%' },
+    { src: '/frames/picks/liberty-under-clouds.webp', title: 'Liberty under clouds, New York', pos: '50% 50%' },
+    { src: '/frames/picks/rainbow-in-the-falls.webp', title: 'Pulhapanzak, Honduras', pos: '40% 50%' },
+    { src: '/frames/picks/taipei-101-in-the-clouds.webp', title: 'Taipei 101 from Elephant Mountain', pos: '50% 45%' },
+    { src: '/frames/picks/forest-railway-in-mist.webp', title: 'Alishan in the mist, Taiwan', pos: '50% 50%' },
+    { src: '/frames/picks/osaka-castle-in-autumn.webp', title: 'Osaka Castle, Japan', pos: '50% 50%' },
+    { src: '/frames/picks/metropolis-on-gran-via.webp', title: 'Gran Vía, Madrid', pos: '50% 40%' },
+    { src: '/frames/fav/ny-reservoir.webp', title: 'The Reservoir, Central Park', pos: '50% 50%' },
+    { src: '/frames/picks/inside-the-oculus.webp', title: 'The Oculus, New York', pos: '50% 40%' },
+    { src: '/frames/picks/a-tanker-in-the-miraflores-locks.webp', title: 'Miraflores Locks, Panama', pos: '50% 50%' },
+  ],
+  night: [
+    { src: '/frames/dongmen.webp', title: 'Dongmen Market, Taipei', pos: '50% 40%' },
+    { src: '/frames/fav/ny-skyline.webp', title: 'Manhattan at sunset', pos: '50% 60%' },
+    { src: '/frames/picks/sun-sinking-into-the-strait.webp', title: 'Sunset over the strait, Kaohsiung', pos: '50% 55%' },
+    { src: '/frames/picks/golden-hour-over-jakarta.webp', title: 'Golden hour over Jakarta', pos: '50% 50%' },
+    { src: '/frames/fav/ny-lanterns.webp', title: 'Lanterns after dark, New York', pos: '50% 40%' },
+    { src: '/frames/fav/ny-dusk-street.webp', title: 'Dusk between the towers, New York', pos: '50% 45%' },
+  ],
+}
+
 // ---------------- Journey ----------------
 export const hero = {
   kicker: 'Healthcare data & AI · Honduras ↔ Taiwan',

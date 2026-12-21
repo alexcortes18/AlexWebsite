@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import sizes from '../data/imageSizes.js'
 
 // Image with its real width/height so the page never jumps while it loads.
@@ -25,3 +25,23 @@ export function useMedia(query) {
 }
 
 export const motionOk = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// Day (cream) or night theme. index.html sets data-theme before first paint from the
+// visitor's saved choice, else their clock (06:00–17:59 is day).
+const ThemeContext = createContext(['day', () => {}])
+export const useTheme = () => useContext(ThemeContext)
+const THEME_COLOR = { day: '#FBF5E6', night: '#141618' }
+
+export function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState(() => (typeof document !== 'undefined' && document.documentElement.dataset.theme) || 'day')
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme])
+  }, [theme])
+  const toggle = () => setTheme(t => {
+    const next = t === 'day' ? 'night' : 'day'
+    try { localStorage.setItem('theme', next) } catch { /* private mode: keep it for this visit only */ }
+    return next
+  })
+  return <ThemeContext.Provider value={[theme, toggle]}>{children}</ThemeContext.Provider>
+}

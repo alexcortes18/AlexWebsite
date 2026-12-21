@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { chapters, hero } from '../data/site.js'
 import { Chip, Img } from '../components/ui.jsx'
 import RouteMap from '../components/RouteMap.jsx'
+import Cover from '../components/Cover.jsx'
 import { useLightbox } from '../components/Lightbox.jsx'
 
 const NEXT = [
@@ -68,6 +69,7 @@ export default function Journey() {
   const chaptersRef = useRef(null)
   return (
     <>
+      <Cover>
       <section className="container hero" aria-labelledby="hero-title">
         <div className="hero-text">
           <p className="kicker">{hero.kicker}</p>
@@ -86,6 +88,7 @@ export default function Journey() {
           {hero.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
       </section>
+      </Cover>
 
       <section id="route" className="route-section" aria-labelledby="route-title">
         <header className="container route-head">

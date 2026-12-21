@@ -3,6 +3,7 @@ import { photos, series } from '../data/site.js'
 import { Img, useMedia } from '../components/ui.jsx'
 import sizes from '../data/imageSizes.js'
 import { useLightbox } from '../components/Lightbox.jsx'
+import Cover from '../components/Cover.jsx'
 
 // Filter chips: every place with photos, most photographed first
 const counts = photos.reduce((m, p) => (p.place ? { ...m, [p.place]: (m[p.place] || 0) + 1 } : m), {})
@@ -29,11 +30,13 @@ export default function Photography() {
 
   return (
     <>
+      <Cover>
       <section className="container page-head" aria-labelledby="photo-title">
         <p className="kicker">Photography</p>
         <h1 id="photo-title">Photographs from Taiwan and further afield</h1>
         <p className="lede">Night markets, mountain railways and a lot of coastline in Taiwan, mostly reached by scooter. New York in spring, trips to Spain, Japan, Vietnam, Indonesia and Panama, and home in Honduras. My favorites come first.</p>
       </section>
+      </Cover>
 
       {series.map(s => {
         const list = asItems(s.items)
