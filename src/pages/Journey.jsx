@@ -1,14 +1,41 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { chapters, hero } from '../data/site.js'
 import { Chip, Img } from '../components/ui.jsx'
 import RouteMap from '../components/RouteMap.jsx'
+import { useLightbox } from '../components/Lightbox.jsx'
 
 const NEXT = [
   { to: '/work', kicker: 'Work', title: 'Reports, models and assistants', text: 'Five projects from my current role, each labeled with its real stage.', img: '/work/cpt/after.webp', shot: true },
   { to: '/about', kicker: 'About', title: 'Engineer, student, teacher', text: 'Factory floors in Honduras, a master’s in Hsinchu, and how I work.', img: '/about/portrait.webp', pos: '50% 22%' },
   { to: '/photography', kicker: 'Photography', title: 'Four years with a camera', text: 'Taiwan from a 125 cc scooter, New York in spring, and home.', img: '/frames/fav/alishan-train.webp' },
 ]
+
+// The photo stack from the first version of the site: hover one to lift it, click to enlarge.
+const STACK = [
+  { src: '/frames/dongmen.webp', title: 'Taipei after dark', cls: 'print-main' },
+  { src: '/frames/helmet-ride.webp', title: 'On two wheels', cls: 'print-scooter' },
+  { src: '/frames/dorm_view.webp', title: 'Hsinchu', cls: 'print-campus' },
+  { src: '/frames/ig-coast.webp', title: 'Taiwan’s coast', cls: 'print-coast' },
+  { src: '/frames/falls.webp', title: 'Pulhapanzak, Honduras', cls: 'print-home' },
+]
+
+function PhotoStack() {
+  const open = useLightbox()
+  const [front, setFront] = useState(null)
+  return (
+    <div className="stack" role="group" aria-label="A few moments from Honduras and Taiwan">
+      {STACK.map((p, i) => (
+        <figure key={p.src} className={`print ${p.cls}${front === i ? ' is-front' : ''}`} style={{ '--i': i }} onMouseEnter={() => setFront(i)}>
+          <button type="button" onClick={() => open(STACK, i)} onFocus={() => setFront(i)} aria-label={`Enlarge: ${p.title}`}>
+            <Img src={p.src} alt={p.title} eager={i < 2} />
+          </button>
+          <figcaption>{p.title}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
 
 function Chapter({ c, i }) {
   const n = String(i + 1).padStart(2, '0')
@@ -54,9 +81,7 @@ export default function Journey() {
             {hero.proof.map(([chip, text]) => <li key={text}><Chip>{chip}</Chip><span>{text}</span></li>)}
           </ul>
         </div>
-        <figure className="hero-photo">
-          <Img src="/frames/helmet-ride.webp" alt="Alex on his scooter in Taiwan" eager fetchpriority="high" />
-        </figure>
+        <PhotoStack />
         <dl className="facts">
           {hero.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>

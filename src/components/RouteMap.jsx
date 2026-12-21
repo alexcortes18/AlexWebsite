@@ -4,7 +4,7 @@ import { chapters } from '../data/site.js'
 import { useMedia } from './ui.jsx'
 
 // Two atlas plates (Taiwan, Honduras) joined across the Pacific. The rider follows the
-// route as the chapters scroll past; flights are drawn as a lighter line.
+// route as the chapters scroll past, on every leg (the flights are drawn as a lighter line).
 const S = geo.stops
 const at = k => S[k].join(' ')
 const LEGS = [
@@ -64,7 +64,6 @@ export default function RouteMap({ chaptersRef }) {
   const done = useRef([])
   const rider = useRef(null)
   const flip = useRef(null)
-  const plane = useRef(null)
 
   useEffect(() => {
     const arts = [...chaptersRef.current.querySelectorAll('[data-chapter]')]
@@ -80,24 +79,17 @@ export default function RouteMap({ chaptersRef }) {
         const frac = leg < k ? 1 : leg > k ? 0 : f
         p.style.strokeDashoffset = lens[leg] * (1 - frac)
       })
-      const path = legs.current[k], L = lens[k], air = LEGS[k].air
-      const look = air ? (f < 0.5 ? 0.03 : 0.97) : Math.min(0.99, Math.max(0.01, f))
-      const pos = path.getPointAtLength(air ? (f < 0.5 ? 0 : L) : f * L)
+      const path = legs.current[k], L = lens[k]
+      const look = Math.min(0.99, Math.max(0.01, f))
+      const pos = path.getPointAtLength(f * L)
       const a = path.getPointAtLength(Math.max(0, look * L - 3))
       const b = path.getPointAtLength(Math.min(L, look * L + 3))
       const left = b.x - a.x < 0
       let tilt = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI
       if (left) tilt = tilt > 0 ? tilt - 180 : tilt + 180
       tilt = Math.max(-6, Math.min(6, tilt))
-      const show = air ? (f < 0.5 ? 1 - smooth(0, 0.12, f) : smooth(0.88, 1, f)) : 1
       rider.current.setAttribute('transform', `translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)}) rotate(${tilt.toFixed(2)})`)
       flip.current.setAttribute('transform', left ? 'scale(-1 1)' : 'scale(1 1)')
-      rider.current.style.opacity = show
-      if (air && f > 0.001 && f < 0.999) {
-        const q = path.getPointAtLength(f * L)
-        plane.current.setAttribute('transform', `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`)
-        plane.current.style.opacity = 1 - show
-      } else plane.current.style.opacity = 0
     }
 
     const measure = () => {
@@ -108,7 +100,7 @@ export default function RouteMap({ chaptersRef }) {
       if (mid >= c[c.length - 1]) return c.length - 1
       let i = 0
       while (mid > c[i + 1]) i++
-      return i + smooth(0.22, 0.78, (mid - c[i]) / (c[i + 1] - c[i]))
+      return i + smooth(0.15, 0.85, (mid - c[i]) / (c[i + 1] - c[i]))
     }
 
     const tick = () => {
@@ -116,6 +108,7 @@ export default function RouteMap({ chaptersRef }) {
       cur = cur === null || reduced ? target : cur + (target - cur) * 0.14
       if (Math.abs(target - cur) < 0.0006) cur = target
       draw(cur)
+      rider.current.classList.toggle('is-moving', cur !== target) // bounce while it rides
       if (cur !== target) raf = requestAnimationFrame(tick)
     }
 
@@ -210,14 +203,10 @@ export default function RouteMap({ chaptersRef }) {
             )
           })}
 
-          <g ref={plane} className="plane" style={{ opacity: 0 }} aria-hidden="true">
-            <circle r={5.5 * k} className="plane-halo" />
-            <circle r={3.2 * k} className="plane-dot" />
-          </g>
           <g ref={rider} className="rider" aria-hidden="true">
             <g ref={flip}>
               <ellipse cx="0" cy="0" rx={RW * 0.36} ry={RH * 0.05} className="rider-shadow" />
-              <image href="/frames/rider-cutout.webp" x={-RW / 2} y={-RH * 0.965} width={RW} height={RH} />
+              <g className="rider-body"><image href="/frames/rider-cutout.webp" x={-RW / 2} y={-RH * 0.965} width={RW} height={RH} /></g>
             </g>
           </g>
         </svg>

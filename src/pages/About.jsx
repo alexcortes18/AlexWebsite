@@ -45,7 +45,7 @@ export default function About() {
         <div className="about-intro">
           <p className="kicker">About</p>
           <h1 id="about-title">From factory floors to clinical data.</h1>
-          <p className="lede">I’m Alex Cortés, an engineer from San Pedro Sula, Honduras. I trained in mechatronics, lived in Taiwan for four years, and now work remotely from Honduras on data and AI for healthcare. I like tracing a system from its inputs to the people who use it.</p>
+          <p className="lede">I’m Alex Cortés, an engineer from San Pedro Sula, Honduras. I trained in mechatronics, lived in Taiwan for four years, and now work in Honduras on data and AI for healthcare. I like tracing a system from its inputs to the people who use it.</p>
           <dl className="about-facts">
             <div><dt>From</dt><dd>San Pedro Sula, Honduras</dd></div>
             <div><dt>Education</dt><dd>M.S. Information Systems and Applications, National Tsing Hua University (GPA 4.27/4.3)<br />B.S. Mechatronics Engineering, UNITEC, magna cum laude</dd></div>

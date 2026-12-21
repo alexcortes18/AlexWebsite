@@ -33,7 +33,7 @@ export const hero = {
     ['Prototype', 'RAG and text-to-SQL clinical assistant'],
   ],
   facts: [
-    ['Now', 'Data & AI, US healthcare company (remote)'],
+    ['Now', 'Data & AI, US healthcare company'],
     ['Education', 'M.S., National Tsing Hua University · B.S. Mechatronics, UNITEC'],
     ['Taiwan', 'Four years · work permit'],
     ['Languages', 'Spanish · English · basic Mandarin'],
@@ -73,7 +73,7 @@ export const chapters = [
   {
     id: 'healthcare', stop: 'sps', place: 'hn', where: 'San Pedro Sula, Honduras', when: 'Since 2025',
     title: 'Back home, building for healthcare',
-    body: 'In 2025 I returned to Honduras and joined a US healthcare company, working remotely. I build reports and automation, a CPT code model now in production, and AI assistant prototypes.',
+    body: 'In 2025 I returned to Honduras and joined a US healthcare company. I build reports and automation, a CPT code model now in production, and AI assistant prototypes.',
     took: 'The factory-floor habit still holds: follow the system from its inputs to the people who use it, and keep a person in charge of the decision.',
     image: '/work/powerbi/01-clinical-operations.webp', caption: 'Clinical Operations report (fictional data)', shot: true,
     link: ['/work', 'See the work'],
