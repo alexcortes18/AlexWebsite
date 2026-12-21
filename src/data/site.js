@@ -372,6 +372,9 @@ const archive = [
 export const photos = [...favorites, ...picks, ...archive]
 
 const pick = (list, names) => names.map(n => list.find(p => p.src.includes(`/${n}.webp`)))
+// Review numbers for ?numbers mode: gallery photos 1–200 in page order.
+export const photoNo = new Map(photos.map((p, i) => [p.src, i + 1]))
+
 export const series = [
   { id: 'new-york', title: 'New York', note: 'Three days in May 2026, with a Canon EOS 700D.', items: pick(favorites, ['ny-manhattan-bridge', 'ny-brooklyn-bridge', 'ny-skyline', 'ny-chinatown', 'ny-reservoir', 'ny-subway', 'ny-elevated', 'ny-looking-up', 'ny-dusk-street', 'ny-lanterns']) },
   { id: 'afield', title: 'Further afield', note: 'Spain, Japan, Indonesia, Panama and home.', items: pick(picks, ['arcade-light-and-shadow', 'osaka-castle-in-autumn', 'golden-hour-over-jakarta', 'a-tanker-in-the-miraflores-locks', 'rainbow-in-the-falls', 'sagrada-familia-through-the-trees', 'deer-in-nara-park', 'hieroglyphic-stairway-in-gold', 'metropolis-on-gran-via']) },

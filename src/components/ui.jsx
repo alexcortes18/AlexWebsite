@@ -3,6 +3,17 @@ import sizes from '../data/imageSizes.js'
 import zh from '../data/zh.js'
 
 // Image with its real width/height so the page never jumps while it loads.
+// Review mode: open any page with ?numbers to put a small number on every photo, so Alex can say
+// "drop 47". Saved in this browser only (?numbers=off hides them); visitors never see it.
+export const showNumbers = (() => {
+  try {
+    const q = new URLSearchParams(window.location.search).get('numbers')
+    if (q !== null) { if (q === 'off' || q === '0') localStorage.removeItem('numbers'); else localStorage.setItem('numbers', '1') }
+    return localStorage.getItem('numbers') === '1'
+  } catch { return false }
+})()
+export function PicNo({ n }) { return showNumbers && n ? <span className="pic-no">{n}</span> : null }
+
 export function Img({ src, alt = '', eager = false, ...rest }) {
   const [width, height] = sizes[src] || []
   return <img src={src} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" {...rest} />

@@ -678,3 +678,9 @@ a.link-arrow[href^="#"]:hover span { transform: translate(0, 3px); }
 .display-cn { display: block; margin-top: 0.15em; font-family: "Noto Serif TC", "Songti TC", serif; font-size: 0.42em; letter-spacing: 0.12em; color: var(--brown); }
 :lang(zh-Hant-TW) body { word-break: normal; line-break: strict; }
 :root[lang="zh-Hant-TW"] p, :root[lang="zh-Hant-TW"] li { letter-spacing: 0.02em; }
+
+/* review numbers (?numbers) */
+.masonry button, .series-row button, .print button { position: relative; }
+.pic-no { position: absolute; top: 8px; left: 8px; z-index: 2; min-width: 28px; padding: 4px 7px; border-radius: 999px; background: rgb(20 18 16 / .8); color: #fff; font: 700 .8125rem/1 var(--font-sans); text-align: center; pointer-events: none; box-shadow: 0 1px 4px rgb(0 0 0 / .3); }
+.lightbox-bar .pic-no, .cover-credit .pic-no { position: static; display: inline-block; margin-right: 8px; box-shadow: none; }
+.cover-credit .pic-no { background: var(--brown); }

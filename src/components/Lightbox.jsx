@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
-import { Img, useLang } from './ui.jsx'
+import { Img, PicNo, useLang } from './ui.jsx'
 
 const LightboxContext = createContext(() => {})
 export const useLightbox = () => useContext(LightboxContext)
@@ -41,7 +41,7 @@ export function LightboxProvider({ children }) {
             </div>
             <div className="lightbox-bar">
               <p>
-                <strong>{t(item.title)}</strong>
+                <PicNo n={item.no} /><strong>{t(item.title)}</strong>
                 {item.caption && <span> · {t(item.caption)}</span>}
               </p>
               <div className="lightbox-controls">

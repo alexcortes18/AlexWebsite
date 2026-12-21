@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
-import { photos, series } from '../data/site.js'
-import { Img, useLang, useMedia } from '../components/ui.jsx'
+import { photoNo, photos, series } from '../data/site.js'
+import { Img, PicNo, useLang, useMedia } from '../components/ui.jsx'
 import sizes from '../data/imageSizes.js'
 import { useLightbox } from '../components/Lightbox.jsx'
 import Cover from '../components/Cover.jsx'
@@ -8,7 +8,7 @@ import Cover from '../components/Cover.jsx'
 // Filter chips: every place with photos, most photographed first
 const counts = photos.reduce((m, p) => (p.place ? { ...m, [p.place]: (m[p.place] || 0) + 1 } : m), {})
 const PLACES = ['All', ...Object.keys(counts).sort((a, b) => counts[b] - counts[a])]
-const asItems = list => list.map(p => ({ src: p.src, title: p.title, caption: p.where || p.place || '' }))
+const asItems = list => list.map(p => ({ src: p.src, title: p.title, caption: p.where || p.place || '', no: photoNo.get(p.src) }))
 
 export default function Photography() {
   const [params, setParams] = useSearchParams()
@@ -51,7 +51,7 @@ export default function Photography() {
               {list.map((c, i) => (
                 <li key={c.src}>
                   <button type="button" onClick={() => open(list, i)} aria-label={`${t('Enlarge')}: ${c.title}`}>
-                    <Img src={c.src} alt={c.title} />
+                    <Img src={c.src} alt={c.title} /><PicNo n={c.no} />
                   </button>
                   <span>{c.title}</span>
                 </li>
@@ -76,7 +76,7 @@ export default function Photography() {
               {col.list.map(({ p, i }) => (
                 <li key={p.src}>
                   <button type="button" onClick={() => open(items, i)} aria-label={`${t('Enlarge')}: ${p.title}`}>
-                    <Img src={p.src} alt={p.title} />
+                    <Img src={p.src} alt={p.title} /><PicNo n={photoNo.get(p.src)} />
                   </button>
                   <p className="photo-cap">{p.title}{(p.where || p.place) && <span>{t(p.where || p.place)}</span>}</p>
                 </li>
