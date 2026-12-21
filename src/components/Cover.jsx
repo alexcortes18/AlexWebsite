@@ -4,8 +4,8 @@ import { covers } from '../data/site.js'
 import { useTheme } from './ui.jsx'
 
 // A faded photo behind the top of a page. Each page visit starts on the next photo,
-// it rotates every 8 s (crossfade), and drifts and fades as you scroll away.
-const ROTATE_MS = 8000
+// it rotates every 15 s (crossfade), and drifts and fades as you scroll away.
+const ROTATE_MS = 15000
 let visit = Math.floor(Math.random() * 1000)
 
 export default function Cover({ children }) {
