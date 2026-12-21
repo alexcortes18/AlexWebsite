@@ -3,6 +3,7 @@
 
 export const person = {
   name: 'Alejandro Cortés',
+  cv: '/cv/Alejandro-Cortes-CV.pdf',
   role: 'Data & AI engineer',
   email: 'alex.cortes.i10@gmail.com',
   github: 'https://github.com/alexcortes18',
@@ -194,13 +195,13 @@ export const favorites = [
   ['ny-brooklyn-bridge', 'Brooklyn Bridge and Lower Manhattan', 'New York'], ['hsinchu-sunset', 'Sunset in Hsinchu', 'Taiwan'],
   ['ny-skyline', 'Manhattan at sunset', 'New York'], ['ny-chinatown', 'Chinatown from above', 'New York'],
   ['alishan-forest', 'Alishan in the mist', 'Taiwan'], ['ny-subway', 'Train coming in', 'New York'],
-  ['ny-reservoir', 'The Reservoir, Central Park', 'New York'], ['neon-ci', '次, in neon', null],
+  ['ny-reservoir', 'The Reservoir, Central Park', 'New York'], ['neon-ci', '次, in neon', 'Taiwan', 'Dongmen Market, Hsinchu'],
   ['ny-elevated', 'The elevated platform', 'New York'], ['ny-looking-up', 'Looking up in Manhattan', 'New York'],
   ['pier', 'Off the pier, north coast', 'Taiwan'], ['ny-dusk-street', 'Dusk between the towers', 'New York'],
   ['ny-lanterns', 'Lanterns after dark', 'New York'], ['last-light', 'Last light on the water', null],
   ['ny-skyline-2', 'The skyline, a minute later', 'New York'], ['ny-spring', 'Spring green', 'New York'],
   ['ny-plane', 'A plane at dusk', 'New York'],
-].map(([name, title, place]) => ({ src: `/frames/fav/${name}.webp`, title, place, fav: true }))
+].map(([name, title, place, where]) => ({ src: `/frames/fav/${name}.webp`, title, place, where, fav: true }))
 
 // More photos, voted on by ten review agents across Alex's camera folders (Dec 2026).
 export const picks = [

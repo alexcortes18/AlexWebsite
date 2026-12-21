@@ -21,6 +21,7 @@ export default function Footer() {
           </div>
           <div className="contact-side">
             <a className="btn btn-primary btn-lg" href={`mailto:${person.email}`}>{person.email}</a>
+            <a className="btn btn-outline" href={person.cv} download>Download CV (PDF)</a>
             <dl className="clocks" aria-label="Local time">
               <div><dt>San Pedro Sula</dt><dd><time>{clock(now, 'America/Tegucigalpa')}</time></dd></div>
               <div><dt>Taipei</dt><dd><time>{clock(now, 'Asia/Taipei')}</time></dd></div>
@@ -34,6 +35,7 @@ export default function Footer() {
           <li><a href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
           <li><a href={person.github} target="_blank" rel="noreferrer">GitHub</a></li>
           <li><a href={`mailto:${person.email}`}>Email</a></li>
+          <li><a href={person.cv} download>CV</a></li>
         </ul>
       </div>
     </footer>
