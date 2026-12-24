@@ -19,7 +19,7 @@ export default function Footer() {
           <div>
             <p className="kicker">{t("Contact")}</p>
             <h2 id="contact-title" className="h1">{t("Let’s talk.")}</h2>
-            <p className="lede">{t("Any questions? Reach me at")} <a href={`mailto:${person.email}`}>{person.email}</a>{lang === 'zh' ? '。' : '.'} {t("I’m open to data and AI roles, especially in Taiwan, where I hold a work permit.")}</p>
+            <p className="lede">{t("Any questions? Reach me at")} <a href={`mailto:${person.email}`}>{person.email}</a>{lang === 'zh' ? '。' : '.'}</p>
           </div>
           <div className="contact-side">
             <a className="btn btn-primary btn-lg" href={`mailto:${person.email}`}>{person.email}</a>

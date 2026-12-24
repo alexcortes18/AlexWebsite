@@ -129,13 +129,13 @@ export const stats = [
 ]
 
 export const pbiViews = [
-  ['Operations', 'Clinical Operations', 'Spot a dip in daily visits and find the facilities behind it.'],
+  ['Operations', 'Clinical Operations', 'Find the facilities behind a dip in daily visits.'],
   ['Operations', 'Facility Encounter Volume | Weekly', 'Week-by-week workload by facility.'],
   ['Operations', 'Operations Report', 'Monthly visits, billed encounters and payments.'],
-  ['Operations', 'Clinical Instability Review', 'An Isolation Forest scores encounters on 17 features (vitals, their change, diagnoses) and flags unusual ones for review.'],
-  ['Operations', 'Clinical Instability Review', 'Each dot is an encounter. Past either threshold means priority review; the table shows why.'],
+  ['Operations', 'Clinical Instability Review', 'Scores encounters on 17 features: vitals, their change and diagnoses.'],
+  ['Operations', 'Clinical Instability Review', 'Each dot is an encounter; the table shows why it was flagged.'],
   ['Operations', 'Forecasting Encounters', 'A 30-day forecast per facility, refreshed daily, with an 80% range.'],
-  ['Remote monitoring', 'Patient Follow-up List', 'Measured days against both monitoring targets, and who owns each follow-up.'],
+  ['Remote monitoring', 'Patient Follow-up List', 'Measured days against monitoring targets, by technician.'],
   ['Remote monitoring', 'All Patients Vital Signals by Facility', 'Oxygen-saturation trends by patient at one facility.'],
   ['Census & QA', 'Census Overview', 'Separates missed visits from notes still open.'],
   ['Census & QA', 'Providers’ Encounter Analysis', 'Compare provider workloads and status counts.'],
@@ -143,7 +143,7 @@ export const pbiViews = [
   ['Census & QA', 'Encounter Detail', 'The encounters behind the totals, by date, facility or code.'],
   ['Census & QA', 'Late Notes Dashboard', 'Find pending notes by provider, service date and facility.'],
   ['Billing & finance', 'Revenue Cycle KPIs', 'Monthly payments and top denial reasons.'],
-  ['Billing & finance', 'State–Provider Encounters', 'Drill from a state down to the facility, visit type and provider.'],
+  ['Billing & finance', 'State–Provider Encounters', 'From a state down to facility, visit type and provider.'],
   ['Billing & finance', 'USA Encounter Overview', 'Visit volume by state, with a filterable table.'],
 ].map(([group, title, caption], i) => {
   const slug = ['clinical-operations', 'weekly-volume', 'operations-report', 'instability-review', 'instability-detail', 'forecasting', 'follow-up-list', 'vital-signs', 'census-overview', 'provider-encounters', 'qa-hours', 'encounter-detail', 'late-notes', 'revenue-kpis', 'state-provider', 'encounter-map'][i]
@@ -151,10 +151,10 @@ export const pbiViews = [
 })
 
 export const assistantViews = [
-  ['Overview', 'One place to ask', 'One chat for encounter data and clinical notes; the router picks the source.', 'overview'],
+  ['Overview', 'One place to ask', 'One chat; the router picks the source.', 'overview'],
   ['Data agent', 'Counting patients', 'Counts distinct patients, not visits. The query is one click away.', 'data-agent1'],
   ['Data agent', 'Comparing visit trends', 'Monthly visits by type, with the unfinished month flagged.', 'data-agent2'],
-  ['Data agent', 'Ranking facilities', 'Each bar is a facility’s total visits; colors show the mix of visit types.', 'data-agent3'],
+  ['Data agent', 'Ranking facilities', 'Total visits per facility, colored by visit type.', 'data-agent3'],
   ['RAG', 'Reading the source', 'Each citation opens the passage behind the answer.', 'rag1'],
   ['RAG', 'Filtering by facility and date', 'Shows the filters applied and separates reported symptoms from denials.', 'rag2'],
   ['Router', 'Out of scope', 'Off-topic questions get a note on what the app can answer.', 'out-of-scope'],
@@ -174,7 +174,7 @@ export const projects = [
 ]
 
 export const earlier = [
-  ['Industrial automation', 'Ingea, Honduras · 2018–2021', 'PLC and HMI work on production lines, and Schneider power monitoring feeding a SQL database, dashboards and billing reports.'],
+  ['Industrial automation', 'Ingea, Honduras · 2018–2021', 'PLC and HMI work on production lines, and power monitoring feeding SQL, dashboards and billing.'],
   ['Research', 'NTHU · 2021–2023', 'Thesis on product-review bias detection. Coauthor, “Introducing Simplicity in Document Summarization by Leveraging Coreference and Pseudo-Summary,” TAAI 2022.'],
   ['Course projects', 'NTHU', 'EEG emotion classification (97% accuracy) and wafer-defect classification with CNNs.', ['https://github.com/alexcortes18/bci-emotion-classification', 'EEG notebooks']],
   ['Data engineering intern', 'IBM Taiwan · summer 2022', 'AWS Lambda, Glue and Redshift pipelines for customer behavior metrics.'],
