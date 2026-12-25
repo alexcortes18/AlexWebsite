@@ -168,8 +168,7 @@ export const cptChecks = [
 export const projects = [
   { id: 'cpt', title: 'CPT code prediction', chip: 'In production', thumb: '/work/cpt/after.webp' },
   { id: 'assistant', title: 'Clinical assistant: RAG and data agent', chip: 'Prototype', thumb: '/work/assistant/data-agent2.webp' },
-  { id: 'power-bi', title: 'Power BI reporting', chip: 'In use', thumb: '/work/powerbi/01-clinical-operations.webp' },
-  { id: 'automation', title: 'Report automation', chip: 'In use', thumb: '/work/powerbi/07-follow-up-list.webp' },
+  { id: 'power-bi', title: 'Power BI reporting and automation', chip: 'In use', thumb: '/work/powerbi/01-clinical-operations.webp' },
   { id: 'voice', title: 'Voice assistant', chip: 'Prototype', thumb: '/work/voice/poster.webp' },
 ]
 

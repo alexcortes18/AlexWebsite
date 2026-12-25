@@ -2,7 +2,6 @@ import { assistantViews, cptChecks, earlier, pbiViews, projects, stats } from '.
 import { Chip, Img, useLang } from '../components/ui.jsx'
 import Carousel from '../components/Carousel.jsx'
 import Cover from '../components/Cover.jsx'
-import { useLightbox } from '../components/Lightbox.jsx'
 
 const cptScreens = [
   { group: 'Decision 1.1', title: 'Asking for suggestions', caption: 'The clinician asks for suggestions while writing the note.', src: '/work/cpt/before.webp' },
@@ -44,20 +43,6 @@ function CaseHead({ n, kicker, title, chips, summary }) {
       <div className="case-chips">{chips.map(c => <Chip key={c}>{c}</Chip>)}</div>
       <p className="lede">{t(summary)}</p>
     </header>
-  )
-}
-
-function Shot({ src, title, caption, ratio }) {
-  const open = useLightbox()
-  const { t } = useLang()
-  return (
-    <figure className="single-shot">
-      <button type="button" className="mat mat-button" style={ratio ? { aspectRatio: ratio } : undefined} onClick={() => open([{ src, title, caption }])} aria-label={`${t('Enlarge')}: ${t(title)}`}>
-        <span className="mat-fit"><Img className="shot" src={src} alt={t(title)} /></span>
-        <span className="zoom-hint" aria-hidden="true">{t('Enlarge')}</span>
-      </button>
-      <figcaption><strong>{t(title)}.</strong> {t(caption)}</figcaption>
-    </figure>
   )
 }
 
@@ -177,53 +162,36 @@ export default function Work() {
         </div>
       </article>
 
-      {/* 03 Power BI */}
+      {/* 03 Power BI + automation */}
       <article id="power-bi" className="container case" aria-labelledby="pbi-title">
-        <CaseHead n="03" kicker="Analytics" title={<span id="pbi-title">{t("Power BI reporting")}</span>} chips={['In use']}
-          summary="About 20 reports that billing, audit, QA and management teams use to explore 550K+ encounters." />
-        <div className="case-part case-part-wide">
+        <CaseHead n="03" kicker="Analytics" title={<span id="pbi-title">{t("Power BI reporting and automation")}</span>} chips={['In use']}
+          summary="About 20 reports that billing, audit, QA and management teams use to explore 550K+ encounters, and recurring ones that build and email themselves." />
+        <div className="case-part">
           <div className="case-notes">
             <Notes rows={[
-              ['Problem', 'Four teams needed answers from the same encounter data.'],
-              ['Approach', 'SQL, data models and DAX, from operations to billing.'],
-              ['Inside the reports', [
+              ['Problem', 'Four teams needed answers from the same encounter data, and recurring reports were sent by hand.'],
+              ['Approach', [
+                'Reports built on SQL, data models and DAX, from operations to billing.',
                 'Forecasting: 30 days ahead per facility, using Ridge regression and Google’s TimesFM 2.5.',
                 'Instability review: an Isolation Forest flags unusual encounters for review, not diagnosis.',
+                'Automation: Power Automate and an Excel Office Script build recurring workbooks and email them on schedule.',
               ]],
-              ['Stack', 'Power BI · DAX · SQL · Data modeling'],
+              ['Result', 'An estimated 10+ staff hours saved each week.'],
+              ['Stack', 'Power BI · DAX · SQL · Power Automate · Office Scripts'],
             ]} />
           </div>
           <div className="case-media">
             <Carousel items={pbiViews} label="Power BI reports" ratio="16 / 9.4" tabs />
-          </div>
-        </div>
-      </article>
-
-      {/* 04 Automation */}
-      <article id="automation" className="container case" aria-labelledby="auto-title">
-        <CaseHead n="04" kicker="Automation" title={<span id="auto-title">{t("Report automation")}</span>} chips={['In use']}
-          summary="Recurring reports that build, format and send themselves." />
-        <div className="case-part">
-          <div className="case-notes">
-            <Notes rows={[
-              ['Problem', 'Recurring reports had to be exported, formatted and sent by hand.'],
-              ['Approach', 'Power BI, Power Automate and an Excel Office Script build the workbook and email it on schedule.'],
-              ['Result', 'An estimated 10+ staff hours saved each week.'],
-              ['Stack', 'Power BI · Power Automate · Excel Office Scripts'],
-            ]} />
-          </div>
-          <div className="case-media">
             <Flow label="Report automation steps" steps={[
               ['Power BI', 'exports the list'], ['Power Automate', 'sends rows in batches'], ['Office Script', 'builds the workbook'], ['Email', 'arrives on schedule'],
             ]} />
-            <Shot src="/work/powerbi/07-follow-up-list.webp" title="Patient Follow-up List" caption="The report behind one of the automated workbooks." ratio="16 / 9.4" />
           </div>
         </div>
       </article>
 
-      {/* 05 Voice */}
+      {/* 04 Voice */}
       <article id="voice" className="container case" aria-labelledby="voice-title">
-        <CaseHead n="05" kicker="Voice" title={<span id="voice-title">{t("Voice assistant")}</span>} chips={['Prototype']}
+        <CaseHead n="04" kicker="Voice" title={<span id="voice-title">{t("Voice assistant")}</span>} chips={['Prototype']}
           summary="A voice call inside the clinical note page." />
         <div className="case-part">
           <div className="case-notes">
