@@ -62,7 +62,7 @@ function Panel({ marks }) {
               const on = marks.includes(p.no)
               return (
                 <li key={p.no} className={on ? 'is-marked' : undefined}>
-                  <button type="button" className="admin-photo" onClick={() => open(g.items, i)} aria-label={`View ${p.no}: ${p.title}`}><Img src={p.src} alt="" /></button>
+                  <button type="button" className="admin-photo" onClick={() => open(g.items, i)} aria-label={`View ${p.no}: ${p.title}`}><Img src={p.src} alt="" sizes="240px" /></button>
                   <button type="button" className="admin-no" aria-pressed={on} onClick={() => toggleMark(p.no)} aria-label={`${on ? 'Unmark' : 'Mark'} ${p.no} to drop`}>{on ? '✕ ' : ''}{p.no}</button>
                 </li>
               )

@@ -372,7 +372,93 @@ const archive = [
   ['archive-39', 'Afternoon sun', 'Spain'], ['archive-40', 'A quiet square', 'Spain'], ['archive-43', 'Look up', 'Spain'],
 ].map(([name, title, place]) => ({ src: `/frames/${name}.webp`, title, place }))
 
-export const photos = [...favorites, ...picks, ...archive]
+// Round three (Dec 2026): ten scouts nominated twice from ~3,200 photos not yet on the site; seven judges voted, 4+ of 7 kept.
+export const more = [
+  ['orange-carriage-at-the-platform', 'Orange carriage at the platform', 'Taiwan', 'Taiwan'],
+  ['taiwan-traced-in-light', 'Taiwan traced in light', 'Taoyuan Airport, Taiwan', 'Taiwan'],
+  ['hermes-before-the-white-facade', 'Hermes before the white facade', 'Kota Tua, Jakarta, Indonesia', 'Indonesia'],
+  ['long-shadows-at-golden-hour', 'Long shadows at golden hour', 'Manhattan, New York', 'New York'],
+  ['pub-sign-and-fire-escapes', 'Pub sign and fire escapes', 'Manhattan, New York', 'New York'],
+  ['times-square-after-dark', 'Times Square after dark', 'Times Square, New York', 'New York'],
+  ['art-deco-under-blue-sky', 'Art deco under blue sky', 'Lower Manhattan, New York', 'New York'],
+  ['subway-train-in-motion', 'Subway train in motion', 'New York subway', 'New York'],
+  ['ferry-framed-in-the-doorway', 'Ferry framed in the doorway', 'Staten Island Ferry, New York', 'New York'],
+  ['lower-manhattan-from-the-ferry', 'Lower Manhattan from the ferry', 'New York Harbor', 'New York'],
+  ['barge-on-a-silver-harbor', 'Barge on a silver harbor', 'New York Harbor', 'New York'],
+  ['maritime-building-in-golden-light', 'Maritime building in golden light', 'Lower Manhattan, New York', 'New York'],
+  ['canyon-of-broadway', 'Canyon of Broadway', 'Lower Manhattan, New York', 'New York'],
+  ['food-carts-on-broadway', 'Food carts on Broadway', 'Lower Manhattan, New York', 'New York'],
+  ['towers-closing-overhead', 'Towers closing overhead', 'Lower Manhattan, New York', 'New York'],
+  ['last-light-on-the-towers', 'Last light on the towers', 'Lower Manhattan, New York', 'New York'],
+  ['fire-escapes-and-glass', 'Fire escapes and glass', 'DUMBO, New York', 'New York'],
+  ['wall-of-painted-hearts', 'Wall of painted hearts', 'DUMBO, New York', 'New York'],
+  ['stickers-on-the-bridge-walkway', 'Stickers on the bridge walkway', 'Manhattan Bridge, New York', 'New York'],
+  ['skyline-through-a-broken-fence', 'Skyline through a broken fence', 'Manhattan Bridge, New York', 'New York'],
+  ['are-you-loving-yourself', 'Are you loving yourself?', 'Manhattan Bridge, New York', 'New York'],
+  ['ferry-wake-toward-manhattan', 'Ferry wake toward Manhattan', 'East River, New York', 'New York'],
+  ['ballfield-beside-the-highway', 'Ballfield beside the highway', 'Lower East Side, New York', 'New York'],
+  ['scaffolding-tunnel-on-the-sidewalk', 'Scaffolding tunnel on the sidewalk', 'Upper East Side, New York', 'New York'],
+  ['flags-over-madison-avenue', 'Flags over Madison Avenue', 'Upper East Side, New York', 'New York'],
+  ['breakwater-at-blue-hour', 'Breakwater at blue hour', 'Nanliao, Hsinchu, Taiwan', 'Taiwan'],
+  ['signpost-to-faraway-places', 'Signpost to faraway places', 'Omoa, Honduras', 'Honduras'],
+  ['sailboat-stranded-on-the-lawn', 'Sailboat stranded on the lawn', 'Omoa, Honduras', 'Honduras'],
+  ['neon-bowling-lanes', 'Neon bowling lanes', 'Panama City, Panama', 'Panama'],
+  ['sunlit-courtyard-at-copan', 'Sunlit courtyard at Copán', 'Copán Ruinas, Honduras', 'Honduras'],
+  ['neon-and-taxis-in-xinyi', 'Neon and taxis in Xinyi', 'Xinyi, Taipei, Taiwan', 'Taiwan'],
+  ['wave-balcony-tower', 'Wave balcony tower', 'Taoyuan, Taiwan', 'Taiwan'],
+  ['curved-glass-among-the-trees', 'Curved glass among the trees', 'Elephant Mountain, Taipei, Taiwan', 'Taiwan'],
+  ['curious-deer-on-film', 'Curious deer on film', 'Nara, Japan', 'Japan'],
+  ['curving-steps-to-the-sea', 'Curving steps to the sea', 'Nanliao, Hsinchu, Taiwan', 'Taiwan'],
+  ['shop-of-hanging-bulbs', 'Shop of hanging bulbs', 'Fengyuan, Taichung, Taiwan', 'Taiwan'],
+  ['wall-of-vintage-coke-bottles', 'Wall of vintage Coke bottles', 'Fengyuan, Taichung, Taiwan', 'Taiwan'],
+  ['blue-and-green-streamers', 'Blue and green streamers', 'Fengyuan, Taichung, Taiwan', 'Taiwan'],
+  ['temple-facade-in-lights', 'Temple facade in lights', 'Fengyuan, Taichung, Taiwan', 'Taiwan'],
+  ['paddleboards-on-jade-water', 'Paddleboards on jade water', 'Fulong, New Taipei, Taiwan', 'Taiwan'],
+  ['dalmatians-carved-in-sand', 'Dalmatians carved in sand', 'Fulong, New Taipei, Taiwan', 'Taiwan'],
+  ['lone-fisherman-on-the-rocks', 'Lone fisherman on the rocks', 'Fugui Cape, New Taipei, Taiwan', 'Taiwan'],
+  ['fishing-boat-on-still-water', 'Fishing boat on still water', 'Fugui Cape, New Taipei, Taiwan', 'Taiwan'],
+  ['mural-in-a-village-lane', 'Mural in a village lane', 'Shimen, New Taipei, Taiwan', 'Taiwan'],
+  ['fenchihu-station-sign', 'Fenchihu station sign', 'Fenchihu, Alishan, Taiwan', 'Taiwan'],
+  ['marble-statue-against-clouds', 'Marble statue against clouds', 'Chimei Museum, Tainan, Taiwan', 'Taiwan'],
+  ['ferris-wheel-under-summer-clouds', 'Ferris wheel under summer clouds', 'Taipei, Taiwan', 'Taiwan'],
+  ['marina-in-still-water', 'Marina in still water', 'Kaohsiung, Taiwan', 'Taiwan'],
+  ['boat-leaving-the-harbour', 'Boat leaving the harbour', 'Kaohsiung, Taiwan', 'Taiwan'],
+  ['lane-below-the-lighthouse', 'Lane below the lighthouse', 'Cijin, Kaohsiung, Taiwan', 'Taiwan'],
+  ['lighthouse-lantern-in-deep-blue', 'Lighthouse lantern in deep blue', 'Cijin, Kaohsiung, Taiwan', 'Taiwan'],
+  ['window-in-a-dark-room', 'Window in a dark room', 'Cijin, Kaohsiung, Taiwan', 'Taiwan'],
+  ['curved-white-railings', 'Curved white railings', 'Kaohsiung, Taiwan', 'Taiwan'],
+  ['cliff-framing-the-sea', 'Cliff framing the sea', 'Cijin, Kaohsiung, Taiwan', 'Taiwan'],
+  ['jetty-into-deep-blue', 'Jetty into deep blue', 'Cijin, Kaohsiung, Taiwan', 'Taiwan'],
+  ['wooden-pod-on-the-beach', 'Wooden pod on the beach', 'Cijin, Kaohsiung, Taiwan', 'Taiwan'],
+  ['foam-patterns-on-sand', 'Foam patterns on sand', 'Cijin, Kaohsiung, Taiwan', 'Taiwan'],
+  ['surf-below-the-headland', 'Surf below the headland', 'Cijin, Kaohsiung, Taiwan', 'Taiwan'],
+  ['sandbar-before-the-skyline', 'Sandbar before the skyline', 'Cijin, Kaohsiung, Taiwan', 'Taiwan'],
+  ['pavilion-by-the-glittering-sea', 'Pavilion by the glittering sea', 'Cijin, Kaohsiung, Taiwan', 'Taiwan'],
+  ['palms-and-a-sunburst', 'Palms and a sunburst', 'Cijin, Kaohsiung, Taiwan', 'Taiwan'],
+  ['white-tower-at-night', 'White tower at night', 'Kaohsiung, Taiwan', 'Taiwan'],
+  ['glowing-statues-on-a-bench', 'Glowing statues on a bench', 'Kaohsiung, Taiwan', 'Taiwan'],
+  ['quiet-street-of-red-facades', 'Quiet street of red facades', 'Madrid, Spain', 'Spain'],
+  ['congress-of-deputies', 'Congress of Deputies', 'Madrid, Spain', 'Spain'],
+  ['gallery-of-marble-busts', 'Gallery of marble busts', 'Aranjuez, Spain', 'Spain'],
+  ['tagus-river-at-aranjuez', 'Tagus River at Aranjuez', 'Aranjuez, Spain', 'Spain'],
+  ['fountain-mirroring-autumn-trees', 'Fountain mirroring autumn trees', 'Aranjuez gardens, Spain', 'Spain'],
+  ['blue-locomotive-in-the-mist', 'Blue locomotive in the mist', 'Alishan, Taiwan', 'Taiwan'],
+  ['red-signal-in-the-cedars', 'Red signal in the cedars', 'Alishan, Taiwan', 'Taiwan'],
+  ['gear-clock-at-taipei-station', 'Gear clock at Taipei Station', 'Taipei, Taiwan', 'Taiwan'],
+  ['exit-sign-underground', 'Exit sign underground', 'Taipei, Taiwan', 'Taiwan'],
+  ['yellow-umbrella-in-the-rain', 'Yellow umbrella in the rain', 'Taiwan', 'Taiwan'],
+  ['old-temple-gate', 'Old temple gate', 'Tainan, Taiwan', 'Taiwan'],
+  ['red-pillars-and-lattice', 'Red pillars and lattice', 'Tainan, Taiwan', 'Taiwan'],
+  ['tainan-art-museum-geometry', 'Tainan Art Museum geometry', 'Tainan, Taiwan', 'Taiwan'],
+  ['shadow-on-the-sand', 'Shadow on the sand', 'Yilan, Taiwan', 'Taiwan'],
+  ['vintage-red-car', 'Vintage red car', 'Yilan, Taiwan', 'Taiwan'],
+  ['sheep-with-a-red-scarf', 'Sheep with a red scarf', 'Yilan, Taiwan', 'Taiwan'],
+  ['sunset-clouds-over-the-crossing', 'Sunset clouds over the crossing', 'Taiwan', 'Taiwan'],
+  ['traffic-light-at-dusk', 'Traffic light at dusk', 'Taiwan', 'Taiwan'],
+  ['lasers-over-the-crowd', 'Lasers over the crowd', 'S2O Festival, Taipei, Taiwan', 'Taiwan'],
+].map(([name, title, where, place]) => ({ src: `/frames/more/${name}.webp`, title, where, place }))
+
+export const photos = [...favorites, ...picks, ...archive, ...more]
 
 const pick = (list, names) => names.map(n => list.find(p => p.src.includes(`/${n}.webp`)))
 // The home page photo stack (S1–S5 in admin mode).
@@ -384,7 +470,7 @@ export const stack = [
   { no: 'S5', src: '/frames/falls.webp', title: 'Pulhapanzak, Honduras', cls: 'print-home' },
 ]
 
-// Gallery numbers for admin mode: gallery photos 1–200 in page order.
+// Gallery numbers for admin mode: gallery photos 1, 2, 3… in page order (round three starts at 201).
 export const photoNo = new Map(photos.map((p, i) => [p.src, i + 1]))
 
 export const series = [

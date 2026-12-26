@@ -51,7 +51,7 @@ export default function Photography() {
               {list.map((c, i) => (
                 <li key={c.src}>
                   <button type="button" onClick={() => open(list, i)} aria-label={`${t('Enlarge')}: ${c.title}`}>
-                    <Img src={c.src} alt={c.title} /><PicNo n={c.no} />
+                    <Img src={c.src} alt={c.title} sizes="(min-width: 760px) 600px, 90vw" /><PicNo n={c.no} />
                   </button>
                   <span>{c.title}</span>
                 </li>
@@ -76,7 +76,7 @@ export default function Photography() {
               {col.list.map(({ p, i }) => (
                 <li key={p.src}>
                   <button type="button" onClick={() => open(items, i)} aria-label={`${t('Enlarge')}: ${p.title}`}>
-                    <Img src={p.src} alt={p.title} /><PicNo n={photoNo.get(p.src)} />
+                    <Img src={p.src} alt={p.title} sizes="(min-width: 1120px) 400px, (min-width: 560px) 50vw, 100vw" /><PicNo n={photoNo.get(p.src)} />
                   </button>
                   <p className="photo-cap">{p.title}{(p.where || p.place) && <span>{t(p.where || p.place)}</span>}</p>
                 </li>

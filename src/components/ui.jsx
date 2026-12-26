@@ -12,9 +12,12 @@ export function PicNo({ n }) {
   return <span className={`pic-no${on ? ' is-marked' : ''}`}>{on ? '✕ ' : ''}{n}</span>
 }
 
-export function Img({ src, alt = '', eager = false, ...rest }) {
+// Pass `sizes` to let the browser pick the ~1000px "-sm" copy that gallery photos have.
+export function Img({ src, alt = '', eager = false, sizes: show, ...rest }) {
   const [width, height] = sizes[src] || []
-  return <img src={src} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" {...rest} />
+  const sm = src.replace(/\.webp$/, '-sm.webp')
+  const set = show && sizes[sm] && width ? { srcSet: `${sm} ${sizes[sm][0]}w, ${src} ${width}w`, sizes: show } : {}
+  return <img src={src} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" {...set} {...rest} />
 }
 
 const chipKind = { 'In production': 'live', 'In use': 'live', Prototype: 'proto', 'Testing soon': 'soon', 'Review signal': 'soon' }

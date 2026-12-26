@@ -39,7 +39,7 @@ export function LightboxProvider({ children }) {
         {item && (
           <>
             <div className="lightbox-stage">
-              <Img key={item.src} src={item.src} alt={t(item.alt || item.title)} eager />
+              <Img key={item.src} src={item.src} alt={t(item.alt || item.title)} sizes="100vw" eager />
             </div>
             <div className="lightbox-bar">
               <p>

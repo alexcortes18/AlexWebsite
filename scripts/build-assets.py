@@ -2,7 +2,8 @@
 
 Usage:  python3 scripts/build-assets.py            (everything)
         python3 scripts/build-assets.py wallpapers (only the favourite photographs)
-        python3 scripts/build-assets.py picks      (only the voted new photographs)
+        python3 scripts/build-assets.py picks      (only the voted new photographs; also picks2, picks3)
+        python3 scripts/build-assets.py small      (only the ~1000 px gallery copies)
 Needs:  pip install pillow
 
 Work screenshots come from the portfolio's reviewed, de-identified set (elora logo already removed by
@@ -266,6 +267,111 @@ def build_picks2():
         key = f'frames/picks/{slug}.webp'
         rec(key, save(open_any(PICS / rel), PUB / key, 2000, 80))
 
+# ---- Round three: ten scouts nominated twice, seven judges voted, 4+ of 7 kept (2026-12-26) ----
+PICKS3 = {
+    'orange-carriage-at-the-platform': '700D EOS/Ikea and Randoms/IMG_3182.JPG',
+    'taiwan-traced-in-light': '700D EOS/Indonesia Trip/IMG_3493.JPG',
+    'hermes-before-the-white-facade': '700D EOS/Indonesia Trip/IMG_3752.JPG',
+    'long-shadows-at-golden-hour': '700D EOS/NY 2026/IMG_5407.JPG',
+    'pub-sign-and-fire-escapes': '700D EOS/NY 2026/IMG_5424.JPG',
+    'times-square-after-dark': '700D EOS/NY 2026/IMG_5453.JPG',
+    'art-deco-under-blue-sky': '700D EOS/NY 2026/IMG_5533.JPG',
+    'subway-train-in-motion': '700D EOS/NY 2026/IMG_5538.JPG',
+    'ferry-framed-in-the-doorway': '700D EOS/NY 2026/IMG_5585.JPG',
+    'lower-manhattan-from-the-ferry': '700D EOS/NY 2026/IMG_5618.JPG',
+    'barge-on-a-silver-harbor': '700D EOS/NY 2026/IMG_5677.JPG',
+    'maritime-building-in-golden-light': '700D EOS/NY 2026/IMG_5795.JPG',
+    'canyon-of-broadway': '700D EOS/NY 2026/IMG_5847.JPG',
+    'food-carts-on-broadway': '700D EOS/NY 2026/IMG_5859.JPG',
+    'towers-closing-overhead': '700D EOS/NY 2026/IMG_5866.JPG',
+    'last-light-on-the-towers': '700D EOS/NY 2026/IMG_5903.JPG',
+    'fire-escapes-and-glass': '700D EOS/NY 2026/IMG_6130.JPG',
+    'wall-of-painted-hearts': '700D EOS/NY 2026/IMG_6136.JPG',
+    'stickers-on-the-bridge-walkway': '700D EOS/NY 2026/IMG_6138.JPG',
+    'skyline-through-a-broken-fence': '700D EOS/NY 2026/IMG_6147.JPG',
+    'are-you-loving-yourself': '700D EOS/NY 2026/IMG_6150.JPG',
+    'ferry-wake-toward-manhattan': '700D EOS/NY 2026/IMG_6170.JPG',
+    'ballfield-beside-the-highway': '700D EOS/NY 2026/IMG_6183.JPG',
+    'scaffolding-tunnel-on-the-sidewalk': '700D EOS/NY 2026/IMG_6313.JPG',
+    'flags-over-madison-avenue': '700D EOS/NY 2026/IMG_6323.JPG',
+    'breakwater-at-blue-hour': '700D EOS/Nanliao/IMG_2740.JPG',
+    'signpost-to-faraway-places': '700D EOS/Omoa & Others/IMG_3927.JPG',
+    'sailboat-stranded-on-the-lawn': '700D EOS/Omoa & Others/IMG_3931.JPG',
+    'neon-bowling-lanes': '700D EOS/Panama 2026/IMG_4302.JPG',
+    'sunlit-courtyard-at-copan': '700D EOS/Rica and Copan/IMG_5171.JPG',
+    'neon-and-taxis-in-xinyi': '700D EOS/Taipei F1 Austin Martin/IMG_3435.JPG',
+    'wave-balcony-tower': '700D EOS/Taoyuan Park/IMG_3231.JPG',
+    'curved-glass-among-the-trees': '700D EOS/象山 2026/IMG_6380.JPG',
+    'curious-deer-on-film': 'Film Pics/Film Pics Japan/000019400035.jpg',
+    'curving-steps-to-the-sea': 'Kodak PixPro FZ55/24_11_16 Nanliao/100_0010.JPG',
+    'shop-of-hanging-bulbs': 'Kodak PixPro FZ55/24_11_23 Fengyuan/100_0172.JPG',
+    'wall-of-vintage-coke-bottles': 'Kodak PixPro FZ55/24_11_23 Fengyuan/100_0191.JPG',
+    'blue-and-green-streamers': 'Kodak PixPro FZ55/24_11_23 Fengyuan/100_0210.JPG',
+    'temple-facade-in-lights': 'Kodak PixPro FZ55/24_11_23 Fengyuan/100_0233.JPG',
+    'paddleboards-on-jade-water': 'Kodak PixPro FZ55/25_06_21 Fulong Beach Trip/100_1970.JPG',
+    'dalmatians-carved-in-sand': 'Kodak PixPro FZ55/25_06_21 Fulong Beach Trip/100_2012.JPG',
+    'lone-fisherman-on-the-rocks': 'Kodak PixPro FZ55/25_06_28 Nothernmost Point/100_2102.JPG',
+    'fishing-boat-on-still-water': 'Kodak PixPro FZ55/25_06_28 Nothernmost Point/100_2150.JPG',
+    'mural-in-a-village-lane': 'Kodak PixPro FZ55/25_06_28 Nothernmost Point/100_2165.JPG',
+    'fenchihu-station-sign': 'Kodak PixPro FZ55/25_07 Alishan & Tainan/100_2224.JPG',
+    'marble-statue-against-clouds': 'Kodak PixPro FZ55/25_07 Alishan & Tainan/100_2319.JPG',
+    'ferris-wheel-under-summer-clouds': "Kodak PixPro FZ55/25_09_28 Taipei Children's Amusement Park/100_2395.JPG",
+    'marina-in-still-water': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08012.jpg',
+    'boat-leaving-the-harbour': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08025.jpg',
+    'lane-below-the-lighthouse': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08045.jpg',
+    'lighthouse-lantern-in-deep-blue': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08061.jpg',
+    'window-in-a-dark-room': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08071.jpg',
+    'curved-white-railings': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08081.jpg',
+    'cliff-framing-the-sea': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08147.jpg',
+    'jetty-into-deep-blue': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08175.jpg',
+    'wooden-pod-on-the-beach': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08200.jpg',
+    'foam-patterns-on-sand': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08226.jpg',
+    'surf-below-the-headland': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08230.jpg',
+    'sandbar-before-the-skyline': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08269.jpg',
+    'pavilion-by-the-glittering-sea': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08315.jpg',
+    'palms-and-a-sunburst': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08414.jpg',
+    'white-tower-at-night': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08616.jpg',
+    'glowing-statues-on-a-bench': 'Kodak PixPro FZ55/25_2_14:15 Kaohsiung w:Cesar/DSC08658.jpg',
+    'quiet-street-of-red-facades': 'Kodak PixPro FZ55/26_10 Spain/100_6555.JPG',
+    'congress-of-deputies': 'Kodak PixPro FZ55/26_10 Spain/100_6601.JPG',
+    'gallery-of-marble-busts': 'Kodak PixPro FZ55/26_10 Spain/100_6661.JPG',
+    'tagus-river-at-aranjuez': 'Kodak PixPro FZ55/26_10 Spain/100_6690.JPG',
+    'fountain-mirroring-autumn-trees': 'Kodak PixPro FZ55/26_10 Spain/100_6692.JPG',
+    'blue-locomotive-in-the-mist': 'Olympus Camera/Alishan/P7252924.JPG',
+    'red-signal-in-the-cedars': 'Olympus Camera/Alishan/P7262995.JPG',
+    'gear-clock-at-taipei-station': 'Olympus Camera/Random/P5012774.JPG',
+    'exit-sign-underground': 'Olympus Camera/Random/P5012778.JPG',
+    'yellow-umbrella-in-the-rain': 'Olympus Camera/Random/P5242812.JPG',
+    'old-temple-gate': 'Olympus Camera/Tainan/P7273156.JPG',
+    'red-pillars-and-lattice': 'Olympus Camera/Tainan/P7273183.JPG',
+    'tainan-art-museum-geometry': 'Olympus Camera/Tainan/P7273196.JPG',
+    'shadow-on-the-sand': 'Olympus Camera/Yilan/PA103369.JPG',
+    'vintage-red-car': 'Olympus Camera/Yilan/PA113417.JPG',
+    'sheep-with-a-red-scarf': 'Olympus Camera/Yilan/PA113463.JPG',
+    'sunset-clouds-over-the-crossing': 'Posts/#2 This is Taiwan/IMG_4134.HEIC',
+    'traffic-light-at-dusk': 'Posts/#2 This is Taiwan/IMG_0150.HEIC',
+    'lasers-over-the-crowd': 'S2O/IMG_4666.HEIC',
+}
+def build_picks3():
+    for slug, rel in PICKS3.items():
+        key = f'frames/more/{slug}.webp'
+        rec(key, save(open_any(PICS / rel), PUB / key, 2000, 80))
+
+# ---- ~1000 px "-sm" copies for the gallery grid; <Img sizes=…> offers them via srcset ----
+def build_small():
+    n = 0
+    for folder in ['frames', 'frames/fav', 'frames/picks', 'frames/more']:
+        for f in sorted((PUB / folder).glob('*.webp')):
+            if f.stem.endswith('-sm'):
+                continue
+            with Image.open(f) as im:
+                if im.mode in ('RGBA', 'LA') or 'transparency' in im.info or max(im.size) <= 1100:
+                    continue  # cut-outs and small images keep one copy
+                im = im.convert('RGB'); im.thumbnail((1000, 1000), Image.LANCZOS)
+                im.save(f.with_name(f.stem + '-sm.webp'), 'WEBP', quality=78, method=6)
+                n += 1
+    return n
+
 # sizes for layout (width/height) so images reserve space before loading: every web image under public/
 def write_sizes():
     found = {}
@@ -278,7 +384,7 @@ def write_sizes():
     return len(found)
 
 if __name__ == '__main__':
-    only = sys.argv[1:]  # `wallpapers` or `picks` rebuilds just that set
+    only = sys.argv[1:]  # e.g. `picks3 small` rebuilds just those sets
     if not only:
         build_portfolio()
     if not only or 'wallpapers' in only:
@@ -287,4 +393,8 @@ if __name__ == '__main__':
         build_picks()
     if not only or 'picks2' in only:
         build_picks2()
+    if not only or 'picks3' in only:
+        build_picks3()
+    if not only or 'small' in only:
+        print(build_small(), 'small gallery copies')
     print(write_sizes(), 'image sizes; built', len(sizes), 'images ->', PUB)
