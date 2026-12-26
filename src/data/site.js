@@ -372,7 +372,7 @@ const archive = [
   ['archive-39', 'Afternoon sun', 'Spain'], ['archive-40', 'A quiet square', 'Spain'], ['archive-43', 'Look up', 'Spain'],
 ].map(([name, title, place]) => ({ src: `/frames/${name}.webp`, title, place }))
 
-// Round three (Dec 2026): ten scouts nominated twice from ~3,200 photos not yet on the site; seven judges voted, 4+ of 7 kept.
+// Round three (Dec 2026): ten scouts nominated twice from ~3,200 photos not yet on the site; seven judges voted; the first 82 got 4+ of 7.
 export const more = [
   ['orange-carriage-at-the-platform', 'Orange carriage at the platform', 'Taiwan', 'Taiwan'],
   ['taiwan-traced-in-light', 'Taiwan traced in light', 'Taoyuan Airport, Taiwan', 'Taiwan'],
@@ -456,6 +456,25 @@ export const more = [
   ['sunset-clouds-over-the-crossing', 'Sunset clouds over the crossing', 'Taiwan', 'Taiwan'],
   ['traffic-light-at-dusk', 'Traffic light at dusk', 'Taiwan', 'Taiwan'],
   ['lasers-over-the-crowd', 'Lasers over the crowd', 'S2O Festival, Taipei, Taiwan', 'Taiwan'],
+  // next tier (2–3 judge votes, or 1 vote and new to the site), added to reach 100
+  ['kota-tua-post-office', 'Kota Tua post office', 'Kota Tua, Jakarta, Indonesia', 'Indonesia'],
+  ['sun-between-the-trees', 'Sun between the trees', 'Manhattan, New York', 'New York'],
+  ['chinatown-rooftops-to-one-wtc', 'Chinatown rooftops to One WTC', 'Chinatown, New York', 'New York'],
+  ['tower-lit-at-blue-hour', 'Tower lit at blue hour', 'Zhubei, Hsinchu, Taiwan', 'Taiwan'],
+  ['keep-out-area-51', 'Keep out Area 51', 'Yilan, Taiwan', 'Taiwan'],
+  ['poodle-on-the-stall-table', 'Poodle on the stall table', 'Tainan, Taiwan', 'Taiwan'],
+  ['red-doors-say-thank-you', 'Red doors say thank you', 'Tainan, Taiwan', 'Taiwan'],
+  ['long-shore-under-blue-sky', 'Long shore under blue sky', 'Yilan, Taiwan', 'Taiwan'],
+  ['paper-planes-for-sale', 'Paper planes for sale', 'Taoyuan, Taiwan', 'Taiwan'],
+  ['giant-bear-in-the-park', 'Giant bear in the park', 'Taoyuan, Taiwan', 'Taiwan'],
+  ['red-seal-on-bark', 'Red seal on bark', 'Elephant Mountain, Taipei, Taiwan', 'Taiwan'],
+  ['row-of-beach-umbrellas', 'Row of beach umbrellas', 'Yilan, Taiwan', 'Taiwan'],
+  ['pizza-sign-on-the-sidewalk', 'Pizza sign on the sidewalk', 'Lower Manhattan, New York', 'New York'],
+  ['national-day-banners', 'National Day banners', 'Madrid, Spain', 'Spain'],
+  ['red-lanterns-down-the-avenue', 'Red lanterns down the avenue', 'Tainan, Taiwan', 'Taiwan'],
+  ['yilan-express-locomotive', 'Yilan Express locomotive', 'Yilan, Taiwan', 'Taiwan'],
+  ['pedestrian-crossing-sign', 'Pedestrian crossing sign', 'Madrid, Spain', 'Spain'],
+  ['charging-bull-on-broadway', 'Charging Bull on Broadway', 'Financial District, New York', 'New York'],
 ].map(([name, title, where, place]) => ({ src: `/frames/more/${name}.webp`, title, where, place }))
 
 export const photos = [...favorites, ...picks, ...archive, ...more]

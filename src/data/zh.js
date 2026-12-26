@@ -456,4 +456,5 @@ export default {
   "Taoyuan, Taiwan": "臺灣，桃園",
   "Fulong, New Taipei, Taiwan": "新北，福隆",
   "Shimen, New Taipei, Taiwan": "新北，石門",
+  "Chinatown, New York": "紐約，中國城",
 }
